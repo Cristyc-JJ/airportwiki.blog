@@ -18,4 +18,5 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+Sitemap: https://airportwiki.blog/sitemap.xml
 Sitemap: https://airportwiki.blog/sitemap-index.xml

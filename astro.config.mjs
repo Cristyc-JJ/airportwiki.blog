@@ -2,6 +2,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const buildLastMod = new Date().toISOString();
 
 // 仅允许通过内容审核（reviewStatus: "published"）的正式文章进入 Sitemap
 const articlesDir = path.join(process.cwd(), 'src/content/articles');
@@ -41,9 +44,35 @@ export default defineConfig({
         ) {
           item.priority = 0.9;
         }
+        item.lastmod = buildLastMod;
         return item;
       },
     }),
+    {
+      name: 'sitemap-enhancer',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const outDir = fileURLToPath(dir);
+          const xslDirective = '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>';
+          for (const name of ['sitemap-index.xml', 'sitemap-0.xml']) {
+            const filePath = path.join(outDir, name);
+            if (!fs.existsSync(filePath)) continue;
+            let xml = fs.readFileSync(filePath, 'utf-8');
+            if (!xml.includes('xml-stylesheet')) {
+              xml = xml.replace(
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                `<?xml version="1.0" encoding="UTF-8"?>\n${xslDirective}`
+              );
+              fs.writeFileSync(filePath, xml, 'utf-8');
+            }
+          }
+          const sitemap0Path = path.join(outDir, 'sitemap-0.xml');
+          if (fs.existsSync(sitemap0Path)) {
+            fs.copyFileSync(sitemap0Path, path.join(outDir, 'sitemap.xml'));
+          }
+        },
+      },
+    },
   ],
   markdown: {
     shikiConfig: {

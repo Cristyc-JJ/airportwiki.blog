@@ -167,6 +167,7 @@ for (const file of htmlFiles) {
       target.startsWith('/images/') ||
       target.startsWith('/pagefind/') ||
       target === '/rss.xml' ||
+      target === '/sitemap.xml' ||
       target === '/sitemap-index.xml'
     ) {
       continue;
