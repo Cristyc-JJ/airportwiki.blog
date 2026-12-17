@@ -14,6 +14,7 @@ const articles = defineCollection({
       'pricing',
       'client-guide',
       'network-tech',
+      'ai-streaming',
       'troubleshooting',
       'risk-selection',
     ]),

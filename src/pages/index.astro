@@ -3,37 +3,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScene from '../components/HeroScene.astro';
 import { AIRPORTS } from '../data/airports/airports';
 import { PLANS } from '../data/plans/plans';
+import { TOP_TOPIC_NAV } from '../data/navigation';
 import type { TocItem } from '../components/RightSidebar.astro';
 
 const featured = AIRPORTS.find((a) => a.isFeatured)!;
 
 const homeToc: TocItem[] = [
-  { id: 'sec-featured', text: '边缘节点主推', depth: 2 },
-  { id: 'sec-annual-2027', text: '2027 与 2026 年度专题', depth: 2 },
-  { id: 'sec-carousel', text: '12 家机场横向图鉴', depth: 2 },
-  { id: 'sec-themes', text: '稳定 / 便宜 / 好用 / 性价比', depth: 2 },
-  { id: 'sec-directory', text: '12 家品牌档案目录', depth: 2 },
+  { id: 'sec-edge-flagship', text: '边缘节点旗舰主推', depth: 2 },
+  { id: 'sec-topics', text: '14 大专题横向入口', depth: 2 },
+  { id: 'sec-2027-list', text: '2027 机场推荐榜单', depth: 2 },
+  { id: 'sec-scenarios', text: '稳定/便宜/AI专题', depth: 2 },
+  { id: 'sec-logo-atlas', text: '12 家品牌 Logo 图鉴', depth: 2 },
   { id: 'sec-workbench', text: '套餐对比工作台', depth: 2 },
-  { id: 'sec-tech', text: '线路百科与客户端指南', depth: 2 },
-  { id: 'sec-faq', text: '热门机场 FAQ', depth: 2 },
+  { id: 'sec-deep-read', text: '大尺寸深度文章', depth: 2 },
+  { id: 'sec-faq', text: '高频问题解答', depth: 2 },
 ];
 
 const homeFaqs = [
   {
-    q: '机场推荐的核心评估维度有哪些？',
-    a: '应优先核验传输线路架构（IPLC/IEPL 专线或 BGP 中转）、流量倍率规则（是否全节点 1x）、付费周期灵活性（月付/年付/一次性）、客户端兼容性以及官网售后条款，而不是仅看单月标价。',
+    q: '2026–2027 年挑选机场应该优先看哪些可核验指标？',
+    a: '优先核验传输架构（IPLC/IEPL 专线或 BGP 多线中转）、流量倍率规则（是否全节点 1x）、付费周期灵活性（月付试水或按量不限时）以及客户端协议兼容性，而不是轻信无来源的测速排名。',
   },
   {
-    q: '为什么新手通常建议先选月付或小流量体验档？',
-    a: '不同地区的宽带运营商（电信、联通、移动）对同一机场入口的连通表现存在差异，先用月付或小流量包实际验证本地网络连通性与客户端导入流程，可降低长期订阅沉没成本。',
+    q: '边缘节点作为机场百科主推品牌，适合哪些用户？',
+    a: '边缘节点公开资料标注采用全线 IPLC 专线与统一 1x 倍率，同时提供月付 ¥22 起（优惠码 xk808 折后 ¥17.6）、限时年付 ¥89/年及 200GB 不限时档位，适合注重计费透明与专线稳定性的日常办公及多端用户。',
   },
   {
-    q: '边缘节点为什么是机场百科的唯一主推品牌？',
-    a: '边缘节点公开资料标注采用全线 IPLC 专线与统一 1x 流量倍率，且同时提供月付、限时年付及一次性不限时方案。本站将其作为重点展示品牌，但仍如实标注多来源价格差异与待核验字段，不虚构任何测速排名。',
+    q: '为什么同一家机场不同地区用户的实际体验差异很大？',
+    a: '电信、联通、移动三大运营商的国际出口与国内中转路由存在差异，因此新手首次购买建议先选月付或小流量档位在本地宽带实际验证。',
   },
   {
-    q: 'IPLC 和 IEPL 专线有什么区别？',
-    a: 'IPLC（国际私用出租线路）与 IEPL（国际以太网专线）均属于点对点跨境专线传输，不经过常规公网拥堵路由；两者主要差异在于底层二层以太网封装与多点组网灵活性，详细对比可查阅网络线路百科。',
+    q: '机场百科的商业推广关系会影响价格与限制披露吗？',
+    a: '不会。本站所有含推广参数的链接均按规范标注 rel="sponsored nofollow"，商业展示位与客观数据排序严格分离，所有使用限制与待核验字段均如实披露。',
   },
 ];
 
@@ -41,10 +42,10 @@ const homeSchemas: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: '机场推荐与网络服务百科',
+    name: '机场推荐｜2026-2027机场百科',
     url: 'https://airportwiki.blog/',
     description:
-      '机场百科提供2026及2027机场推荐、稳定机场、便宜机场、高性价比机场、机场品牌资料、套餐对比、网络线路百科和客户端使用指南。',
+      '机场百科提供2026及2027机场推荐、稳定机场、便宜机场、高性价比机场、12家机场品牌档案、套餐对比与网络线路百科。',
   },
   {
     '@context': 'https://schema.org',
@@ -63,201 +64,213 @@ const homeSchemas: Record<string, unknown>[] = [
     mainEntity: homeFaqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.a,
-      },
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   },
 ];
 ---
 
 <BaseLayout
-  title="机场推荐｜2027机场推荐榜、稳定便宜高性价比机场指南 - 机场百科"
+  title="机场推荐｜2026-2027机场推荐榜、稳定便宜高性价比机场指南 - 机场百科"
   description="机场百科提供2026及2027机场推荐、稳定机场、便宜机场、高性价比机场、机场品牌资料、套餐对比、网络线路百科和客户端使用指南，帮助用户了解不同机场服务并作出选择。"
   toc={homeToc}
   schemas={homeSchemas}
 >
-  <!-- 1 & 2. 电影级网络百科 Hero + 核心关键词搜索入口 -->
-  <HeroScene
-    h1="机场推荐与网络服务百科"
-    subtitle="基于可核验公开资料与统一计算口径，系统整理 12 家机场品牌档案、IPLC/IEPL 线路百科、套餐单价对比工作台与全平台客户端教程。"
-  />
+  <!-- 1. 全宽电影级 Hero -->
+  <HeroScene h1="机场推荐｜2026-2027机场百科" />
 
-  <!-- 3. 边缘节点独立主推区域 -->
-  <section id="sec-featured" class="card featured-spotlight" aria-labelledby="featured-title">
-    <div class="spotlight-top">
-      <div class="spotlight-badges">
-        <span class="badge badge-amber">本站唯一重点推荐</span>
-        <span class="badge badge-teal">全线 IPLC · 1x 倍率</span>
+  <!-- 2. 双年度机场推荐入口 -->
+  <section class="dual-annual" aria-label="双年度机场推荐入口">
+    <a href="/annual/2027/" class="annual-strip annual-strip-blue">
+      <div>
+        <span class="badge badge-blue">2027 年度核心专题</span>
+        <h2>2027 机场推荐终极指南</h2>
+        <p>面向 2027 年新购与续费：IPLC/IEPL 专线成本拆解、1x 倍率核对与 12 家品牌选型框架。</p>
       </div>
-      <span class="spotlight-date">最近核验：{featured.lastVerified}</span>
+      <span class="strip-arrow">进入 2027 专题 →</span>
+    </a>
+
+    <a href="/annual/2026/" class="annual-strip annual-strip-platinum">
+      <div>
+        <span class="badge badge-silver">2026 年度盘点</span>
+        <h2>2026 机场年度回顾</h2>
+        <p>盘点 Mihomo / sing-box 客户端演进、双入口专线冗余趋势与年度套餐价格变化。</p>
+      </div>
+      <span class="strip-arrow">查看 2026 回顾 →</span>
+    </a>
+  </section>
+
+  <!-- 3. 边缘节点旗舰品牌展示（曜石蓝 + 香槟金） -->
+  <section id="sec-edge-flagship" class="edge-flagship" aria-labelledby="edge-title">
+    <div class="edge-head">
+      <div class="edge-badges">
+        <span class="badge badge-gold">机场百科第一重点推荐</span>
+        <span class="edge-verify">核验日期：{featured.lastVerified}</span>
+      </div>
+      <span class="edge-promo">参考优惠码：<code>xk808</code></span>
     </div>
 
-    <div class="spotlight-body">
-      <div class="spotlight-info">
-        <div class="spotlight-brand">
-          <img src={featured.logoPath} alt={featured.logoAlt} width="54" height="54" style="border-radius:12px;object-fit:contain;" />
+    <div class="edge-grid">
+      <div class="edge-info">
+        <div class="edge-identity">
+          <img src={featured.logoPath} alt={featured.logoAlt} width="60" height="60" class="edge-logo" />
           <div>
-            <h2 id="featured-title" style="margin-bottom: 0.2rem;">边缘节点（EdgeNova）</h2>
-            <p class="spotlight-pos">{featured.positioning}</p>
+            <h2 id="edge-title">边缘节点（EdgeNova）</h2>
+            <p class="edge-sub">{featured.positioning}</p>
           </div>
         </div>
-        <p class="spotlight-text">{featured.intro}</p>
-        <div class="spotlight-meta-row">
-          <span><strong>线路：</strong>{featured.lineType}</span>
-          <span><strong>参考起步：</strong>¥22/月（优惠码 <code>xk808</code> 折后参考 ¥17.6）</span>
-          <span><strong>支持：</strong>Clash Verge Rev / Shadowrocket / sing-box / Mihomo</span>
+        <p class="edge-desc">{featured.intro}</p>
+        <div class="edge-specs">
+          <div><span>线路架构</span><strong>{featured.lineType}</strong></div>
+          <div><span>月付参考</span><strong>¥22/月（折后 ¥17.6）</strong></div>
+          <div><span>限时年付</span><strong>¥89/年</strong></div>
+          <div><span>不限时包</span><strong>¥168 / 200GB</strong></div>
         </div>
       </div>
 
-      <div class="spotlight-cta">
-        <a href={featured.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">
+      <div class="edge-cta-col">
+        <a
+          href={featured.registerUrl}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          class="btn btn-gold"
+        >
           前往边缘节点官网注册 ↗
         </a>
-        <a href={`/airports/${featured.slug}/`} class="btn btn-outline">
-          查看完整品牌档案
+        <a href={`/airports/${featured.slug}/`} class="btn btn-outline-light">
+          阅读边缘节点完整品牌档案
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 4 & 5. 2027 机场推荐专题 + 2026 机场年度回顾 -->
-  <section id="sec-annual-2027" class="annual-split">
-    <article class="card magazine-card">
-      <span class="badge badge-teal">2027 年度专题</span>
-      <h2><a href="/annual/2027/">2027 机场推荐终极指南</a></h2>
-      <p>
-        面向 2027 年续费与新购决策：拆解 IPLC/IEPL 专线普及后的真实单 GB 成本区间、按量不限时备份策略，以及 12 家品牌续费核对清单（不虚构尚未发生的 2027 测试数据）。
-      </p>
-      <a href="/annual/2027/" class="inline-link">阅读 2027 年度长篇指南 →</a>
-    </article>
-
-    <article class="card timeline-card">
-      <span class="badge badge-silver">2026 年度回顾</span>
-      <h2><a href="/annual/2026/">2026 机场推荐年度回顾</a></h2>
-      <ol class="mini-timeline">
-        <li><strong>协议演进：</strong>Mihomo 与 sing-box 内核成为主流客户端核心。</li>
-        <li><strong>线路趋势：</strong>多地 BGP 入口 + IEPL 专线双冗余架构普及。</li>
-        <li><strong>计费分化：</strong>1x 倍率透明计费与不限时备用流量包并行。</li>
-      </ol>
-      <a href="/annual/2026/" class="inline-link">查看 2026 年度盘点 →</a>
-    </article>
-  </section>
-
-  <!-- 6. 横向可滑动品牌展示 -->
-  <section id="sec-carousel" class="section-block">
+  <!-- 4. 横向可滑动机场推荐专题 -->
+  <section id="sec-topics" class="section-block">
     <div class="section-head">
-      <h2>12 家机场品牌横向图鉴</h2>
-      <a href="/airports/" class="inline-link">进入品牌库全部档案 →</a>
+      <h2>横向可滑动机场推荐专题（14 大场景）</h2>
+      <a href="/rankings/" class="inline-link">全部 16 大榜单矩阵 →</a>
     </div>
-    <div class="brand-carousel" tabindex="0" aria-label="12 家机场品牌横向滑动列表">
-      {AIRPORTS.map((airport) => (
-        <article class:list={['carousel-item card', { 'is-featured-card': airport.isFeatured }]}>
-          <div class="carousel-top">
-            <img src={airport.logoPath} alt={airport.logoAlt} width="44" height="44" loading="lazy" style="border-radius:10px;object-fit:contain;" />
-            {airport.isFeatured && <span class="badge badge-amber">主推</span>}
-          </div>
-          <h3><a href={`/airports/${airport.slug}/`}>{airport.name}</a></h3>
-          <p class="carousel-line">{airport.lineType}</p>
-          <div class="carousel-actions">
-            <a href={`/airports/${airport.slug}/`} class="inline-link">档案</a>
-            <a href={airport.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="inline-link">官网 ↗</a>
-          </div>
-        </article>
+    <div class="topic-carousel" tabindex="0" aria-label="机场推荐专题横向滑动">
+      {TOP_TOPIC_NAV.map((t, idx) => (
+        <a href={t.href} class="topic-slide-card">
+          <span class="slide-num">{String(idx + 1).padStart(2, '0')}</span>
+          <strong>{t.label}</strong>
+          <span class="slide-go">查看专题 →</span>
+        </a>
       ))}
     </div>
   </section>
 
-  <!-- 7, 8, 9, 10. 稳定 / 便宜 / 好用 / 性价比四大需求专题 -->
-  <section id="sec-themes" class="section-block">
-    <div class="section-head">
-      <h2>按核心搜索需求选型</h2>
-      <a href="/rankings/" class="inline-link">查看全部场景推荐榜 →</a>
+  <!-- 5 & 6. 2027 机场推荐榜单 + 2026 机场推荐榜单（纵向榜 + 时间线） -->
+  <section id="sec-2027-list" class="asymmetric-split">
+    <div class="card panel-pad">
+      <div class="section-head">
+        <h2>2027 机场推荐榜单（编辑核验收录）</h2>
+        <a href="/annual/2027/" class="inline-link">完整榜单 →</a>
+      </div>
+      <ol class="vertical-rank-list">
+        {AIRPORTS.slice(0, 6).map((a, idx) => (
+          <li>
+            <span class:list={['rank-idx', { 'rank-idx-gold': idx === 0 }]}>{idx + 1}</span>
+            <img src={a.logoPath} alt={a.logoAlt} width="32" height="32" loading="lazy" style="border-radius:6px;object-fit:contain;" />
+            <div class="rank-meta">
+              <a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a>
+              <span>{a.lineType} · {a.multiplierRule}</span>
+            </div>
+            <a href={a.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="rank-ext">官网 ↗</a>
+          </li>
+        ))}
+      </ol>
     </div>
-    <div class="theme-mosaic">
-      <a href="/rankings/stable/" class="card theme-panel">
-        <span class="badge badge-ink">稳定性优先</span>
-        <h3>稳定机场专题</h3>
-        <p>关注 IPLC/IEPL 专线冗余、双入口容灾与长期可用性判断标准。</p>
-      </a>
-      <a href="/rankings/budget/" class="card theme-panel">
-        <span class="badge badge-teal">低预算入门</span>
-        <h3>便宜机场专题</h3>
-        <p>盘点 ¥15/月起步与百元以内年付轻量档位，识别低价陷阱。</p>
-      </a>
-      <a href="/rankings/beginner/" class="card theme-panel">
-        <span class="badge badge-silver">低门槛上手</span>
-        <h3>好用机场专题</h3>
-        <p>一键导入 Clash Verge Rev / Shadowrocket，1x 倍率免复杂换算。</p>
-      </a>
-      <a href="/rankings/value/" class="card theme-panel">
-        <span class="badge badge-amber">单 GB 精算</span>
-        <h3>性价比机场专题</h3>
-        <p>统一对比 100GB–500GB 主力套餐单 GB 成本与长周期折扣。</p>
-      </a>
+
+    <div class="card panel-pad">
+      <div class="section-head">
+        <h2>2026 机场推荐榜单与年度演进</h2>
+        <a href="/annual/2026/" class="inline-link">年度回顾 →</a>
+      </div>
+      <ul class="timeline-list">
+        <li>
+          <span class="tl-tag">Q1–Q2</span>
+          <div><strong>客户端内核迁移</strong>：桌面端全面向 Clash Verge Rev（Mihomo）与 sing-box 收敛。</div>
+        </li>
+        <li>
+          <span class="tl-tag">Q3</span>
+          <div><strong>双入口专线普及</strong>：多地 BGP 入口搭配 IPLC/IEPL 双入口容灾成为稳定型机场标配。</div>
+        </li>
+        <li>
+          <span class="tl-tag">Q4</span>
+          <div><strong>透明倍率与轻量年付</strong>：1x 倍率及 ¥89–¥96 轻量年付档位满足低频备用需求。</div>
+        </li>
+      </ul>
+      <div style="margin-top: 1rem;">
+        <a href="/articles/2026-airport-annual-review/" class="btn btn-outline">阅读 2026 年度深度盘点</a>
+      </div>
     </div>
   </section>
 
-  <!-- 11. 机场推荐榜入口 -->
-  <section class="card ranking-banner">
-    <div>
-      <span class="badge badge-teal">分类推荐榜</span>
-      <h2 style="margin-top: 0.45rem;">不以商业排序冒充实测排名：按场景透明筛选</h2>
-      <p style="margin-bottom: 0;">
-        机场百科将推荐榜拆分为稳定、便宜、高性价比、新手好用四大独立场景，所有条目均标注资料来源与核验日期。
-      </p>
+  <!-- 7, 8, 9. 稳定与高速 / 便宜与高性价比 / AI 机场选购专题 -->
+  <section id="sec-scenarios" class="scenario-trio">
+    <article class="card scenario-card">
+      <span class="badge badge-obsidian">稳定与高速专题</span>
+      <h3><a href="/rankings/stable/">稳定机场与高速专线选型</a></h3>
+      <p>围绕 IPLC/IEPL 点对点专线、BGP 多线入口与 Hysteria2/VLESS 协议展开，重点对比抗晚高峰丢包能力。</p>
+      <div class="scenario-links">
+        <a href="/rankings/stable/">稳定榜 →</a>
+        <a href="/rankings/high-speed/">高速榜 →</a>
+        <a href="/rankings/iplc/">IPLC 榜 →</a>
+      </div>
+    </article>
+
+    <article class="card scenario-card">
+      <span class="badge badge-blue">便宜与高性价比</span>
+      <h3><a href="/rankings/budget/">低预算与单 GB 精算</a></h3>
+      <p>拆解 ¥15/月入门月付、¥89–¥96 年付轻量档及 100GB–500GB 主力档位单 GB 真实成本，避开超售陷阱。</p>
+      <div class="scenario-links">
+        <a href="/rankings/budget/">便宜榜 →</a>
+        <a href="/rankings/value/">性价比榜 →</a>
+        <a href="/rankings/yearly/">年付榜 →</a>
+      </div>
+    </article>
+
+    <article class="card scenario-card">
+      <span class="badge badge-gold">AI 与流媒体专题</span>
+      <h3><a href="/rankings/ai/">ChatGPT / Claude / 4K 观影</a></h3>
+      <p>针对 AI 账号防风控固定分流策略、桌面端 TUN 模式接管及 4K 视频每月 200GB+ 流量配额规划。</p>
+      <div class="scenario-links">
+        <a href="/rankings/ai/">AI 机场榜 →</a>
+        <a href="/rankings/chatgpt/">ChatGPT 榜 →</a>
+        <a href="/rankings/streaming/">流媒体榜 →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 10. 12 家机场品牌 Logo 图鉴 -->
+  <section id="sec-logo-atlas" class="section-block">
+    <div class="section-head">
+      <h2>12 家机场品牌 Logo 图鉴</h2>
+      <a href="/airports/" class="inline-link">进入品牌大全 →</a>
     </div>
-    <div class="ranking-banner-links">
-      <a href="/rankings/" class="btn btn-ink">进入分类推荐榜</a>
-      <a href="/tools/airport-filter/" class="btn btn-outline">使用条件筛选器</a>
+    <div class="logo-atlas-grid">
+      {AIRPORTS.map((a) => (
+        <a href={`/airports/${a.slug}/`} class:list={['atlas-item', { 'atlas-featured': a.isFeatured }]}>
+          <img src={a.logoPath} alt={a.logoAlt} width="52" height="52" loading="lazy" />
+          <div class="atlas-text">
+            <strong>{a.name}</strong>
+            <span>{a.lineType}</span>
+          </div>
+          {a.isFeatured && <span class="badge badge-gold">主推</span>}
+        </a>
+      ))}
     </div>
   </section>
 
-  <!-- 12. 12 家机场品牌目录（标准表格） -->
-  <section id="sec-directory" class="section-block">
+  <!-- 11. 可筛选套餐对比工作台 -->
+  <section id="sec-workbench" class="card panel-pad">
     <div class="section-head">
-      <h2>12 家机场品牌完整目录</h2>
-      <span class="meta-note">核验日期：2026-12-17</span>
+      <h2>可筛选套餐对比工作台</h2>
+      <a href="/plans/" class="inline-link">完整 35+ 套餐数据库 →</a>
     </div>
-    <div class="table-scroll">
-      <table class="wiki-table">
-        <thead>
-          <tr>
-            <th>品牌名称</th>
-            <th>定位标签</th>
-            <th>线路架构</th>
-            <th>参考优惠码</th>
-            <th>品牌档案</th>
-            <th>官方入口</th>
-          </tr>
-        </thead>
-        <tbody>
-          {AIRPORTS.map((a) => (
-            <tr>
-              <td>
-                <strong>{a.name}</strong>
-                {a.isFeatured && <span class="badge badge-amber" style="margin-left: 0.35rem;">唯一主推</span>}
-              </td>
-              <td>{a.positioning}</td>
-              <td>{a.lineType}</td>
-              <td>{a.promoInfo.split('（')[0]}</td>
-              <td><a href={`/airports/${a.slug}/`}>查看档案</a></td>
-              <td><a href={a.registerUrl} target="_blank" rel="noopener noreferrer nofollow">直达官网 ↗</a></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 13. 套餐对比工作台 -->
-  <section id="sec-workbench" class="card workbench-box">
-    <div class="section-head">
-      <h2>套餐对比工作台</h2>
-      <a href="/plans/" class="inline-link">打开完整套餐数据库 →</a>
-    </div>
-    <div class="cycle-tabs" role="tablist" aria-label="按付费周期筛选套餐">
+    <div class="cycle-tabs" role="tablist" aria-label="按付费周期筛选">
       <button type="button" class="cycle-tab is-active" data-cycle="all">全部周期</button>
       <button type="button" class="cycle-tab" data-cycle="monthly">月付</button>
       <button type="button" class="cycle-tab" data-cycle="quarterly">季付</button>
@@ -267,23 +280,16 @@ const homeSchemas: Record<string, unknown>[] = [
     </div>
 
     <div class="table-scroll">
-      <table class="wiki-table" id="home-plan-table">
+      <table class="wiki-table">
         <thead>
-          <tr>
-            <th>品牌</th>
-            <th>套餐名称</th>
-            <th>周期</th>
-            <th>标价</th>
-            <th>流量额度</th>
-            <th>单 GB 参考</th>
-          </tr>
+          <tr><th>品牌</th><th>套餐名称</th><th>周期</th><th>标价</th><th>流量额度</th><th>单 GB 参考</th></tr>
         </thead>
         <tbody>
-          {PLANS.slice(0, 14).map((p) => {
-            const perGb = p.trafficGb ? `¥${(p.priceCny / p.trafficGb).toFixed(2)}/GB` : '待核验';
+          {PLANS.slice(0, 15).map((p) => {
+            const perGb = p.trafficGb ? `¥${(p.priceCny / p.trafficGb).toFixed(2)}/GB` : '以官网为准';
             return (
               <tr data-cycle-row={p.cycle}>
-                <td><a href={`/airports/${p.airportSlug}/`}>{p.airportName}</a></td>
+                <td><a href={`/airports/${p.airportSlug}/`}><strong>{p.airportName}</strong></a></td>
                 <td>{p.planName}</td>
                 <td><span class="badge badge-silver">{p.cycleLabel}</span></td>
                 <td><strong>¥{p.priceCny}</strong></td>
@@ -297,57 +303,122 @@ const homeSchemas: Record<string, unknown>[] = [
     </div>
   </section>
 
-  <!-- 14 & 15. 网络线路技术百科 + 客户端兼容性指南 -->
-  <section id="sec-tech" class="annual-split">
-    <div class="card tech-card">
+  <!-- 12 & 13. 机场线路技术百科 + 客户端选购及兼容性指南 -->
+  <section class="asymmetric-split">
+    <div class="card panel-pad">
       <div class="section-head">
-        <h2>网络线路技术百科</h2>
-        <a href="/wiki/" class="inline-link">60 个词条 →</a>
+        <h2>机场线路与协议技术百科</h2>
+        <a href="/wiki/" class="inline-link">60 个技术词条 →</a>
       </div>
-      <div class="tech-tag-grid">
-        <a href="/wiki/iplc/" class="tech-chip">IPLC 国际专线</a>
-        <a href="/wiki/iepl/" class="tech-chip">IEPL 以太网专线</a>
-        <a href="/wiki/bgp/" class="tech-chip">BGP 多线中转</a>
-        <a href="/wiki/cn2/" class="tech-chip">CN2 GIA 线路</a>
-        <a href="/wiki/hysteria2/" class="tech-chip">Hysteria2 协议</a>
-        <a href="/wiki/vless/" class="tech-chip">VLESS + Reality</a>
+      <div class="wiki-index-cols">
+        <a href="/wiki/iplc/">IPLC 国际私用出租线路</a>
+        <a href="/wiki/iepl/">IEPL 国际以太网专线</a>
+        <a href="/wiki/bgp/">BGP 多线接入架构</a>
+        <a href="/wiki/cn2/">CN2 GT 与 CN2 GIA</a>
+        <a href="/wiki/hysteria2/">Hysteria2 QUIC 协议</a>
+        <a href="/wiki/vless/">VLESS + XTLS Reality</a>
+        <a href="/wiki/traffic-multiplier/">流量倍率扣费机制</a>
+        <a href="/wiki/tun-mode/">TUN 虚拟网卡模式</a>
       </div>
     </div>
 
-    <div class="card tech-card">
+    <div class="card panel-pad">
       <div class="section-head">
-        <h2>客户端兼容性指南</h2>
-        <a href="/guides/" class="inline-link">全部教程 →</a>
+        <h2>客户端选购及兼容性指南</h2>
+        <a href="/guides/" class="inline-link">全平台教程 →</a>
       </div>
-      <ul class="client-compact-list">
-        <li><strong>Windows / macOS / Linux：</strong><a href="/guides/clash-verge-rev/">Clash Verge Rev</a>、<a href="/guides/v2rayn/">v2rayN</a></li>
-        <li><strong>iOS / iPadOS：</strong><a href="/guides/shadowrocket/">Shadowrocket</a>、<a href="/guides/stash/">Stash</a>、<a href="/guides/loon/">Loon</a></li>
-        <li><strong>全平台通用内核：</strong><a href="/guides/mihomo/">Mihomo</a>、<a href="/guides/sing-box/">sing-box</a>、<a href="/guides/hiddify/">Hiddify</a></li>
+      <ul class="client-guide-list">
+        <li><strong>Windows / macOS / Linux：</strong><a href="/guides/clash-verge-rev/">Clash Verge Rev</a>、<a href="/guides/v2rayn/">v2rayN</a>、<a href="/guides/hiddify/">Hiddify</a></li>
+        <li><strong>iOS / iPadOS：</strong><a href="/guides/shadowrocket/">Shadowrocket</a>、<a href="/guides/stash/">Stash</a>、<a href="/guides/loon/">Loon</a>、<a href="/guides/surge/">Surge</a></li>
+        <li><strong>通用底层内核：</strong><a href="/guides/mihomo/">Mihomo 内核</a>、<a href="/guides/sing-box/">sing-box</a></li>
       </ul>
     </div>
   </section>
 
-  <!-- 16. 最新深度文章 -->
-  <section class="card section-pad">
-    <div class="section-head">
-      <h2>最新深度文章与支柱指南</h2>
-      <a href="/articles/" class="inline-link">浏览全部 120 篇文章 →</a>
+  <!-- 14. 大尺寸原创深度文章展示 -->
+  <section id="sec-deep-read" class="card feature-editorial">
+    <div class="editorial-media">
+      <img src="/images/hero-obsidian-3d.jpg" alt="2027机场推荐终极指南封面图" width="520" height="300" loading="lazy" />
     </div>
-    <ul class="article-index-list">
-      <li><span class="badge badge-teal">支柱指南</span> <a href="/articles/2027-airport-ultimate-guide/">2027机场推荐终极指南：线路架构、套餐精算与防踩坑体系</a></li>
-      <li><span class="badge badge-teal">支柱指南</span> <a href="/articles/iplc-iepl-encyclopedia/">IPLC与IEPL机场线路百科：跨境专线原理与适用边界</a></li>
-      <li><span class="badge badge-teal">支柱指南</span> <a href="/articles/bianyuan-jiedian-deep-review/">边缘节点品牌深度解析：IPLC 1x倍率与多周期套餐核验</a></li>
-      <li><span class="badge badge-silver">客户端</span> <a href="/articles/clash-subscription-complete-guide/">Clash机场订阅完整指南：规则分流、TUN模式与订阅转换安全</a></li>
-      <li><span class="badge badge-silver">避坑风险</span> <a href="/articles/airport-risk-avoidance-guide/">机场服务风险与避坑百科：虚假测速识别与资金安全建议</a></li>
-      <li><span class="badge badge-silver">故障排查</span> <a href="/troubleshooting/">订阅更新失败、节点超时与 DNS 污染排查手册</a></li>
+    <div class="editorial-copy">
+      <span class="badge badge-blue">支柱旗舰长文</span>
+      <h2><a href="/articles/2027-airport-ultimate-guide/">2027 机场推荐终极指南：线路架构、套餐精算与防踩坑体系</a></h2>
+      <p>
+        系统拆解 IPLC 与 IEPL 专线的物理成本构成、三网宽带（电信/联通/移动）入口匹配逻辑、单 GB 有效流量算式以及 12 家收录品牌的续费风险核查清单，适合新手与长期用户建立完整的自主选型能力。
+      </p>
+      <a href="/articles/2027-airport-ultimate-guide/" class="btn btn-obsidian">阅读完整支柱长文 →</a>
+    </div>
+  </section>
+
+  <!-- 15. 热门内容与最新内容双栏目 -->
+  <section class="asymmetric-split">
+    <div class="card panel-pad">
+      <h2>热门专题与对比评测</h2>
+      <ul class="article-feed">
+        <li><a href="/articles/bianyuan-jiedian-deep-review/">边缘节点品牌深度解析：全线 IPLC 1x 倍率与套餐核验</a></li>
+        <li><a href="/articles/iplc-iepl-encyclopedia/">IPLC 与 IEPL 机场线路百科：原理与适用边界</a></li>
+        <li><a href="/articles/clash-subscription-complete-guide/">Clash 机场订阅完整指南：Mihomo 与 TUN 模式</a></li>
+        <li><a href="/articles/airport-risk-avoidance-guide/">机场服务风险与避坑百科：虚假测速识别方法</a></li>
+      </ul>
+    </div>
+
+    <div class="card panel-pad">
+      <h2>最新深度文章（160 篇总库）</h2>
+      <ul class="article-feed">
+        <li><a href="/articles/ai-chatgpt-network-requirements/">ChatGPT 与 OpenAI 服务对机场线路与分流规则的要求</a></li>
+        <li><a href="/articles/ai-gemini-network-requirements/">Gemini 访问场景机场节点属地与 IP 稳定性分析</a></li>
+        <li><a href="/articles/ai-claude-network-requirements/">Claude 办公场景稳定连接与防风控分流配置指南</a></li>
+        <li><a href="/articles/">浏览全部 160 篇深度文章 →</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 16 & 17. 机场选购决策流程 + 实用工具入口 -->
+  <section class="asymmetric-split">
+    <div class="card panel-pad">
+      <h2>机场选购四步决策流程</h2>
+      <ol class="decision-steps">
+        <li><strong>核算月度流量：</strong>估算 AI、办公与 4K 视频所需 GB 数，预留 20% 冗余。</li>
+        <li><strong>匹配线路架构：</strong>日常稳妥优先 IPLC/IEPL 专线或 BGP 多线中转。</li>
+        <li><strong>验证本地宽带：</strong>优先购买 1 个月或小流量包实测本地晚高峰连通性。</li>
+        <li><strong>配置规则分流：</strong>导入 Clash Verge Rev / Shadowrocket，保持规则模式运行。</li>
+      </ol>
+    </div>
+
+    <div class="card panel-pad">
+      <div class="section-head">
+        <h2>8 款实用交互工具</h2>
+        <a href="/tools/" class="inline-link">全部工具 →</a>
+      </div>
+      <div class="tool-mini-grid">
+        <a href="/tools/price-compare/">套餐价格比较器</a>
+        <a href="/tools/cost-per-gb/">每 GB 成本计算器</a>
+        <a href="/tools/annual-vs-monthly/">年付月付计算器</a>
+        <a href="/tools/traffic-estimator/">月度流量估算器</a>
+        <a href="/tools/client-compatibility/">客户端兼容查询</a>
+        <a href="/tools/troubleshooter/">网络故障排查助手</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. 品牌信息更新记录 -->
+  <section class="card panel-pad">
+    <div class="section-head">
+      <h2>品牌信息更新记录</h2>
+      <a href="/changelog/" class="inline-link">完整更新日志 →</a>
+    </div>
+    <ul class="changelog-inline">
+      <li><code>2026-12-17</code> 完成 V2.0「曜石蓝·铂金科技」全站升级，上线 16 大横向榜单矩阵与 12 家官方 WebP Logo。</li>
+      <li><code>2026-12-17</code> 以统一基准更新 12 家机场品牌档案及 35+ 套餐数据库条目。</li>
+      <li><code>2026-12-17</code> 全站 FAQ 扩展至 420+ 条，深度文章总库扩展至 160 篇。</li>
     </ul>
   </section>
 
-  <!-- 17. 热门机场 FAQ -->
-  <section id="sec-faq" class="card section-pad">
+  <!-- 19. 高频问题解答 -->
+  <section id="sec-faq" class="card panel-pad">
     <div class="section-head">
-      <h2>热门机场 FAQ</h2>
-      <a href="/faq/" class="inline-link">查看 300 条完整 FAQ →</a>
+      <h2>高频问题解答（FAQ）</h2>
+      <a href="/faq/" class="inline-link">查看 420+ 条完整 FAQ →</a>
     </div>
     <div class="faq-list">
       {homeFaqs.map((item) => (
@@ -359,17 +430,17 @@ const homeSchemas: Record<string, unknown>[] = [
     </div>
   </section>
 
-  <!-- 18. 数据来源、最近更新与内容纠错 -->
-  <section class="card trust-footer-card">
-    <h2>数据来源、最近更新与内容纠错</h2>
+  <!-- 20. 网站推荐标准与信息来源 -->
+  <section class="card panel-pad trust-box">
+    <h2>网站推荐标准与信息来源声明</h2>
     <p>
-      机场百科所有品牌参数、价格与优惠码均注明来源页面及核验日期（当前批次：2026-12-17）。对于未获取到独立官方一手验证的字段（如部分设备限制、退款细节或独立晚高峰测速），本站严格标注为<code>待核验</code>。如发现品牌套餐变更或链接失效，欢迎通过<a href="/corrections/">内容纠错通道</a>反馈。
+      机场百科（<code>https://airportwiki.blog/</code>）坚持客观核验与商业关系透明原则：商业推荐位（如唯一重点推荐品牌<strong>边缘节点</strong>）与客观数据排序分别管理，所有含推荐参数的注册链接均标注 <code>rel="sponsored nofollow"</code>；本站绝不虚构速度测试、在线率或虚假评分。
     </p>
-    <div class="trust-links-row">
-      <a href="/about/">编辑选题与推荐标准</a>
-      <a href="/changelog/">全站更新日志</a>
-      <a href="/corrections/">提交信息纠错</a>
+    <div class="trust-links">
+      <a href="/about/">关于我们与编辑规范</a>
+      <a href="/corrections/">内容纠错</a>
       <a href="/disclaimer/">免责声明</a>
+      <a href="/sitemap/">网站地图</a>
     </div>
   </section>
 </BaseLayout>
@@ -377,7 +448,6 @@ const homeSchemas: Record<string, unknown>[] = [
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cycle]');
   const rows = document.querySelectorAll<HTMLTableRowElement>('[data-cycle-row]');
-
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.cycle || 'all';
@@ -391,112 +461,173 @@ const homeSchemas: Record<string, unknown>[] = [
 </script>
 
 <style>
-  .featured-spotlight {
-    padding: 1.35rem 1.45rem;
-    border-color: var(--teal-border);
-    background: linear-gradient(180deg, #ffffff 0%, #f5fbfa 100%);
+  .dual-annual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
   }
 
-  .spotlight-top {
+  .annual-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--silver-200);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    color: inherit;
+  }
+
+  .annual-strip:hover {
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-md);
+  }
+
+  .annual-strip h2 {
+    margin: 0.45rem 0 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .annual-strip p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .strip-arrow {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    white-space: nowrap;
+  }
+
+  /* 边缘节点曜石蓝+香槟金旗舰区 */
+  .edge-flagship {
+    background: linear-gradient(135deg, #101b35 0%, #162447 100%);
+    color: var(--ink-inverse);
+    border: 1px solid var(--gold-accent);
+    border-radius: var(--radius-lg);
+    padding: 1.85rem 2rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .edge-flagship h2 {
+    color: #ffffff;
+    margin: 0 0 0.2rem;
+  }
+
+  .edge-flagship code {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--gold-accent);
+    border-color: rgba(200, 164, 108, 0.35);
+  }
+
+  .edge-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.9rem;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
   }
 
-  .spotlight-badges {
+  .edge-badges {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
+    align-items: center;
+    gap: 0.65rem;
   }
 
-  .spotlight-date {
+  .edge-verify,
+  .edge-promo {
     font-size: 0.8rem;
-    color: var(--ink-muted);
+    color: rgba(229, 234, 244, 0.8);
   }
 
-  .spotlight-body {
+  .edge-grid {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 1.25rem;
+    gap: 1.75rem;
     align-items: center;
   }
 
-  .spotlight-brand {
+  .edge-identity {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    margin-bottom: 0.65rem;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
   }
 
-  .spotlight-pos {
+  .edge-logo {
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    object-fit: contain;
+    padding: 4px;
+  }
+
+  .edge-sub {
     margin: 0;
-    font-size: 0.86rem;
-    color: var(--teal-600);
+    color: var(--gold-accent);
+    font-size: 0.9rem;
     font-weight: 600;
   }
 
-  .spotlight-text {
-    font-size: 0.92rem;
-    margin-bottom: 0.65rem;
+  .edge-desc {
+    color: rgba(229, 234, 244, 0.88);
+    font-size: 0.94rem;
+    margin-bottom: 1rem;
   }
 
-  .spotlight-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    font-size: 0.83rem;
-    color: var(--ink-muted);
+  .edge-specs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(229, 234, 244, 0.14);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 1rem;
   }
 
-  .spotlight-cta {
+  .edge-specs div {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    min-width: 210px;
+    gap: 0.15rem;
   }
 
-  .annual-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+  .edge-specs span {
+    font-size: 0.75rem;
+    color: rgba(229, 234, 244, 0.68);
   }
 
-  .magazine-card,
-  .timeline-card,
-  .tech-card,
-  .workbench-box,
-  .section-pad,
-  .trust-footer-card {
-    padding: 1.25rem 1.35rem;
-  }
-
-  .magazine-card h2,
-  .timeline-card h2 {
-    margin-top: 0.55rem;
-    font-size: 1.22rem;
-  }
-
-  .mini-timeline {
-    margin: 0.65rem 0 0.85rem;
-    padding-left: 1.15rem;
+  .edge-specs strong {
     font-size: 0.88rem;
-    display: grid;
-    gap: 0.4rem;
+    color: #ffffff;
   }
 
-  .inline-link {
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--teal-600);
+  .edge-cta-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 230px;
   }
 
+  .btn-outline-light {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: rgba(229, 234, 244, 0.28);
+  }
+
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  /* 横向专题滑动 */
   .section-block {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 1rem;
   }
 
   .section-head {
@@ -511,199 +642,375 @@ const homeSchemas: Record<string, unknown>[] = [
     margin-bottom: 0;
   }
 
-  .meta-note {
-    font-size: 0.8rem;
-    color: var(--ink-muted);
+  .inline-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-blue);
   }
 
-  .brand-carousel {
+  .topic-carousel {
     display: flex;
     gap: 0.85rem;
     overflow-x: auto;
-    padding-bottom: 0.45rem;
+    padding-bottom: 0.5rem;
     scroll-snap-type: x mandatory;
   }
 
-  .carousel-item {
-    flex: 0 0 215px;
+  .topic-slide-card {
+    flex: 0 0 185px;
     scroll-snap-align: start;
-    padding: 0.9rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.35rem;
+    box-shadow: var(--shadow-xs);
   }
 
-  .is-featured-card {
-    border-color: var(--teal-border);
+  .topic-slide-card:hover {
+    border-color: var(--accent-blue);
   }
 
-  .carousel-top {
+  .slide-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .slide-go {
+    font-size: 0.78rem;
+    color: var(--accent-blue);
+    margin-top: auto;
+  }
+
+  .asymmetric-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.25rem;
+  }
+
+  .panel-pad {
+    padding: 1.5rem 1.65rem;
+  }
+
+  .vertical-rank-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .vertical-rank-list li {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.4rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
   }
 
-  .carousel-item h3 {
-    margin: 0.25rem 0 0;
-    font-size: 1rem;
-  }
-
-  .carousel-line {
+  .rank-idx {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    background: var(--silver-200);
+    color: var(--ink-obsidian);
+    font-weight: 700;
     font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rank-idx-gold {
+    background: var(--gold-accent);
+    color: #101b35;
+  }
+
+  .rank-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rank-meta span {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .rank-ext {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+  }
+
+  .timeline-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .timeline-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+  }
+
+  .tl-tag {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue);
+    white-space: nowrap;
+  }
+
+  .scenario-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .scenario-card {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .scenario-card h3 {
+    margin: 0.25rem 0 0;
+  }
+
+  .scenario-card p {
+    font-size: 0.88rem;
     color: var(--ink-muted);
     margin: 0;
     flex: 1;
   }
 
-  .carousel-actions {
+  .scenario-links {
     display: flex;
-    justify-content: space-between;
-    padding-top: 0.4rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.65rem;
     border-top: 1px solid var(--silver-200);
+    font-size: 0.82rem;
+    font-weight: 600;
   }
 
-  .theme-mosaic {
+  .logo-atlas-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.9rem;
   }
 
-  .theme-panel {
-    padding: 1.05rem 1.15rem;
+  .atlas-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .atlas-item:hover {
+    border-color: var(--accent-blue);
+  }
+
+  .atlas-featured {
+    border-color: var(--gold-accent);
+    background: var(--gold-soft);
+  }
+
+  .atlas-item img {
+    border-radius: 8px;
+    object-fit: contain;
+    background: #ffffff;
+  }
+
+  .atlas-text {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    color: inherit;
   }
 
-  .theme-panel:hover {
-    border-color: var(--teal-600);
-  }
-
-  .theme-panel h3 {
-    margin: 0.2rem 0 0;
-  }
-
-  .theme-panel p {
-    margin: 0;
-    font-size: 0.86rem;
+  .atlas-text span {
+    font-size: 0.75rem;
     color: var(--ink-muted);
-  }
-
-  .ranking-banner {
-    padding: 1.25rem 1.35rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    background: var(--silver-100);
-  }
-
-  .ranking-banner-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
   }
 
   .cycle-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    margin: 0.8rem 0 0.9rem;
+    margin: 0.85rem 0 1rem;
   }
 
   .cycle-tab {
-    padding: 0.35rem 0.78rem;
-    border-radius: 999px;
+    padding: 0.36rem 0.85rem;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--silver-300);
     background: #ffffff;
-    color: var(--ink-body);
     font-size: 0.83rem;
     font-weight: 600;
     cursor: pointer;
   }
 
   .cycle-tab.is-active {
-    background: var(--bg-header);
+    background: var(--bg-obsidian);
     color: #ffffff;
-    border-color: var(--bg-header);
+    border-color: var(--bg-obsidian);
   }
 
-  .tech-tag-grid {
+  .wiki-index-cols {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 0.55rem;
-    margin-top: 0.8rem;
+    margin-top: 0.85rem;
   }
 
-  .tech-chip {
-    padding: 0.52rem 0.7rem;
+  .wiki-index-cols a {
+    padding: 0.55rem 0.75rem;
     border-radius: var(--radius-sm);
-    background: var(--silver-100);
+    background: var(--bg-canvas);
     border: 1px solid var(--silver-200);
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 600;
-    color: var(--ink-primary);
   }
 
-  .tech-chip:hover {
-    border-color: var(--teal-600);
-    color: var(--teal-600);
+  .wiki-index-cols a:hover {
+    border-color: var(--accent-blue);
   }
 
-  .client-compact-list,
-  .article-index-list {
+  .client-guide-list,
+  .article-feed,
+  .changelog-inline {
     list-style: none;
     padding: 0;
-    margin: 0.75rem 0 0;
+    margin: 0.85rem 0 0;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .feature-editorial {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 1.75rem;
+    padding: 1.5rem;
+    align-items: center;
+  }
+
+  .editorial-media img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  .editorial-copy h2 {
+    margin: 0.55rem 0 0.65rem;
+  }
+
+  .decision-steps {
+    margin: 0.85rem 0 0;
+    padding-left: 1.2rem;
     display: grid;
     gap: 0.55rem;
-    font-size: 0.89rem;
+    font-size: 0.9rem;
+  }
+
+  .tool-mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+
+  .tool-mini-grid a {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .tool-mini-grid a:hover {
+    border-color: var(--accent-blue);
   }
 
   .faq-list {
-    margin-top: 0.85rem;
+    margin-top: 0.9rem;
     display: grid;
-    gap: 0.6rem;
+    gap: 0.65rem;
   }
 
   .faq-item {
     border: 1px solid var(--silver-200);
     border-radius: var(--radius-md);
-    padding: 0.75rem 0.95rem;
-    background: var(--bg-porcelain);
+    padding: 0.85rem 1rem;
+    background: var(--bg-canvas);
   }
 
   .faq-item summary {
     font-weight: 600;
-    color: var(--ink-primary);
+    color: var(--ink-obsidian);
     cursor: pointer;
   }
 
   .faq-item p {
     margin: 0.55rem 0 0;
-    font-size: 0.88rem;
-    color: var(--ink-body);
+    font-size: 0.89rem;
   }
 
-  .trust-links-row {
+  .trust-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    font-size: 0.86rem;
+    gap: 1.15rem;
+    font-size: 0.88rem;
     font-weight: 600;
   }
 
-  @media (max-width: 820px) {
-    .spotlight-body,
-    .annual-split,
-    .theme-mosaic {
+  @media (max-width: 1120px) {
+    .logo-atlas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .scenario-trio {
       grid-template-columns: 1fr;
     }
-    .spotlight-cta {
+  }
+
+  @media (max-width: 960px) {
+    .dual-annual,
+    .asymmetric-split,
+    .edge-grid,
+    .feature-editorial {
+      grid-template-columns: 1fr;
+    }
+    .edge-specs {
+      grid-template-columns: 1fr 1fr;
+    }
+    .edge-cta-col {
       min-width: 0;
+    }
+    .logo-atlas-grid,
+    .wiki-index-cols,
+    .tool-mini-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

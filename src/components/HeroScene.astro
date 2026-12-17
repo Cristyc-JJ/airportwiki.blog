@@ -1,66 +1,77 @@
 ---
+import { getAirportBySlug } from '../data/airports/airports';
+
 interface Props {
   h1: string;
-  subtitle?: string;
 }
 
-const {
-  h1,
-  subtitle = '以实测与可核验公开资料为基准，系统梳理 12 家机场品牌档案、IPLC/IEPL 线路架构、套餐真实单价与全平台客户端配置规范。',
-} = Astro.props;
+const { h1 } = Astro.props;
+const featured = getAirportBySlug('bianyuan-jiedian')!;
 ---
 
-<section class="hero-stage card" aria-labelledby="hero-title">
-  <div class="hero-grid">
-    <div class="hero-copy">
+<section class="hero-cinema" aria-labelledby="hero-title">
+  <div class="hero-backdrop" data-parallax-layer="0.05" aria-hidden="true">
+    <img
+      src="/images/hero-obsidian-3d.jpg"
+      alt="曜石蓝与铂金光模块三维网络空间架构"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy-col">
       <div class="hero-eyebrow">
-        <span class="node-pulse-dot" aria-hidden="true"></span>
-        <span>未来网络图鉴 · 2026–2027 百科全书</span>
+        <span class="node-breath-dot" aria-hidden="true"></span>
+        <span>曜石蓝 · 铂金科技 · 机场百科 V2.0</span>
       </div>
+
       <h1 id="hero-title">{h1}</h1>
-      <p class="hero-desc">{subtitle}</p>
+
+      <p class="hero-lead">
+        系统提供 <strong>2026–2027 机场推荐</strong>、<strong>稳定机场</strong>、<strong>便宜机场</strong>与<strong>高性价比机场</strong>选型参考。基于统一可核验口径梳理 12 家品牌档案、16 个场景推荐榜、IPLC/IEPL 专线百科与全平台客户端指南。
+      </p>
 
       <form class="hero-search" action="/search/" method="get" role="search">
-        <label for="hero-q" class="sr-only">搜索机场品牌、套餐价格、线路或教程</label>
+        <label for="hero-q" class="sr-only">全站搜索机场品牌、线路或教程</label>
         <input
           id="hero-q"
           name="q"
           type="search"
-          placeholder="搜索品牌（如 边缘节点）、线路（IPLC）或客户端（Clash）..."
+          placeholder="搜索机场品牌、IPLC 专线、套餐价格或 Clash/Shadowrocket 教程..."
           autocomplete="off"
         />
-        <button type="submit" class="btn btn-primary">检索百科</button>
+        <button type="submit" class="btn btn-primary">搜索全站</button>
       </form>
 
-      <div class="hero-quick-nav">
-        <a href="/annual/2027/" class="quick-pill">2027 机场推荐</a>
-        <a href="/rankings/stable/" class="quick-pill">稳定机场</a>
-        <a href="/rankings/budget/" class="quick-pill">便宜机场</a>
-        <a href="/airports/" class="quick-pill">12 家品牌档案</a>
-        <a href="/tools/" class="quick-pill">8 个交互工具</a>
+      <div class="hero-entry-row">
+        <a href="/annual/2027/" class="btn btn-obsidian">2027 机场推荐</a>
+        <a href="/annual/2026/" class="btn btn-outline">2026 机场推荐</a>
+        <a href="/rankings/" class="btn btn-outline">分类机场推荐榜</a>
+        <a href={featured.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-gold">
+          边缘节点重点推荐 ↗
+        </a>
       </div>
     </div>
 
-    <div class="hero-visual" data-parallax-stage>
-      <div class="hero-layer-bg" aria-hidden="true"></div>
-      <div class="hero-frame" data-parallax-layer="0.06">
-        <img
-          src="/images/hero-network-3d.jpg"
-          alt="未来网络图鉴：精密光模块与多层透明网络架构三维示意图"
-          width="960"
-          height="540"
-          fetchpriority="high"
-        />
+    <div class="hero-depth-col" data-parallax-layer="-0.04">
+      <div class="depth-panel">
+        <div class="depth-row">
+          <span class="depth-k">核心架构</span>
+          <span class="depth-v">IPLC / IEPL / BGP</span>
+        </div>
+        <div class="depth-row">
+          <span class="depth-k">品牌核验</span>
+          <span class="depth-v">12 家完整档案</span>
+        </div>
+        <div class="depth-row">
+          <span class="depth-k">场景榜单</span>
+          <span class="depth-v">16 大独立专题</span>
+        </div>
+        <div class="fiber-line-blue" style="margin-top:0.65rem;"></div>
       </div>
-      <div class="hero-float-card hero-float-top" data-parallax-layer="-0.08">
-        <span class="float-label">传输架构</span>
-        <span class="float-val">IPLC / IEPL / BGP</span>
-      </div>
-      <div class="hero-float-card hero-float-bottom" data-parallax-layer="0.1">
-        <span class="float-label">核验收录</span>
-        <span class="float-val">12 品牌 · 60 词条</span>
-      </div>
-      <div class="fiber-line hero-fiber" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -76,7 +87,7 @@ const {
         if (ticking) return;
         ticking = true;
         window.requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, 420);
+          const y = Math.min(window.scrollY, 400);
           layers.forEach((el) => {
             const factor = parseFloat(el.dataset.parallaxLayer || '0');
             el.style.transform = `translate3d(0, ${(y * factor).toFixed(1)}px, 0)`;
@@ -90,156 +101,151 @@ const {
 </script>
 
 <style>
-  .hero-stage {
+  .hero-cinema {
     position: relative;
     overflow: hidden;
-    padding: 1.5rem 1.6rem;
-    background: linear-gradient(155deg, #ffffff 0%, #f4f8fb 65%, #eaf4f3 100%);
-    border-color: var(--silver-200);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--silver-200);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+    min-height: 410px;
+    display: flex;
+    align-items: center;
   }
 
-  .hero-grid {
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(247, 248, 252, 0.97) 0%,
+      rgba(247, 248, 252, 0.92) 48%,
+      rgba(247, 248, 252, 0.42) 100%
+    );
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 2.6rem 2.4rem;
     display: grid;
-    grid-template-columns: 1.12fr 0.98fr;
-    gap: 1.5rem;
-    align-items: center;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 2rem;
+    align-items: end;
   }
 
   .hero-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--teal-600);
-    background: var(--teal-100);
-    border: 1px solid var(--teal-border);
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    margin-bottom: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--accent-blue-border);
+    padding: 0.25rem 0.72rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.9rem;
   }
 
-  .hero-desc {
-    font-size: 0.96rem;
+  .hero-lead {
+    font-size: 1rem;
     color: var(--ink-body);
-    margin-bottom: 1.05rem;
+    max-width: 66ch;
+    margin-bottom: 1.25rem;
   }
 
   .hero-search {
     display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.95rem;
+    gap: 0.55rem;
+    max-width: 640px;
+    margin-bottom: 1.15rem;
   }
 
   .hero-search input {
     flex: 1;
     min-width: 0;
-    padding: 0.62rem 0.85rem;
+    padding: 0.68rem 0.95rem;
     border: 1px solid var(--silver-300);
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    background: #ffffff;
-    color: var(--ink-primary);
+    font-size: 0.92rem;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--ink-obsidian);
   }
 
   .hero-search input:focus {
-    outline: 2px solid var(--teal-border);
-    border-color: var(--teal-600);
+    outline: 2px solid var(--accent-blue-border);
+    border-color: var(--accent-blue);
   }
 
-  .hero-quick-nav {
+  .hero-entry-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.6rem;
   }
 
-  .quick-pill {
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.28rem 0.65rem;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid var(--silver-200);
-    color: var(--ink-secondary);
-  }
-
-  .quick-pill:hover {
-    border-color: var(--teal-600);
-    color: var(--teal-600);
-    background: var(--teal-100);
-  }
-
-  .hero-visual {
-    position: relative;
-    padding: 0.6rem;
-    perspective: 900px;
-  }
-
-  .hero-frame {
-    position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--silver-200);
-    box-shadow: var(--shadow-md);
-    background: #f4f7fa;
-  }
-
-  .hero-frame img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .hero-float-card {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--silver-200);
-    border-radius: var(--radius-md);
-    padding: 0.42rem 0.72rem;
-    box-shadow: var(--shadow-sm);
+  .hero-depth-col {
     display: flex;
-    flex-direction: column;
-    gap: 0.08rem;
+    justify-content: flex-end;
   }
 
-  .hero-float-top {
-    top: 0;
-    right: 0.2rem;
+  .depth-panel {
+    width: 100%;
+    max-width: 280px;
+    background: rgba(16, 27, 53, 0.88);
+    backdrop-filter: blur(10px);
+    color: #f7f8fc;
+    border: 1px solid rgba(229, 234, 244, 0.22);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow-md);
   }
 
-  .hero-float-bottom {
-    bottom: 0.1rem;
-    left: 0.2rem;
+  .depth-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 0.25rem 0;
   }
 
-  .float-label {
-    font-size: 0.68rem;
-    color: var(--ink-muted);
-    font-weight: 600;
+  .depth-k {
+    color: rgba(229, 234, 244, 0.72);
   }
 
-  .float-val {
-    font-size: 0.78rem;
-    color: var(--ink-primary);
-    font-weight: 700;
+  .depth-v {
     font-family: var(--font-mono);
+    font-weight: 700;
+    color: #ffffff;
   }
 
-  .hero-fiber {
-    margin-top: 0.65rem;
-    border-radius: 999px;
-  }
-
-  @media (max-width: 860px) {
-    .hero-stage {
-      padding: 1.1rem;
-    }
-    .hero-grid {
+  @media (max-width: 960px) {
+    .hero-inner {
       grid-template-columns: 1fr;
+      padding: 1.5rem 1.25rem;
+    }
+    .hero-scrim {
+      background: linear-gradient(180deg, rgba(247, 248, 252, 0.95) 0%, rgba(247, 248, 252, 0.88) 100%);
     }
     .hero-search {
       flex-direction: column;
+    }
+    .hero-depth-col {
+      justify-content: flex-start;
     }
   }
 </style>

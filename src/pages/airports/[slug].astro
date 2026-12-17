@@ -64,14 +64,14 @@ if (airport.brandFaqs.length > 0) {
           <img src={airport.logoPath} alt={airport.logoAlt} width="56" height="56" class="brand-logo-img" />
           <div>
             <div class="profile-badges">
-              {airport.isFeatured && <span class="badge badge-amber">本站唯一重点推荐</span>}
-              <span class="badge badge-teal">{airport.lineType}</span>
+              {airport.isFeatured && <span class="badge badge-gold">本站唯一重点推荐</span>}
+              <span class="badge badge-blue">{airport.lineType}</span>
               <span class="badge badge-silver">核验：{airport.lastVerified}</span>
             </div>
             <h1>{airport.name}</h1>
           </div>
         </div>
-        <a href={airport.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">
+        <a href={airport.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary">
           前往{airport.name}官方注册入口 ↗
         </a>
       </div>

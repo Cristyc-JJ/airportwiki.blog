@@ -15,10 +15,10 @@ const { toc = [] } = Astro.props;
 const featured = getAirportBySlug('bianyuan-jiedian')!;
 ---
 
-<aside class="wiki-right" aria-label="辅助导航与重点推荐">
+<aside class="wiki-right" aria-label="辅助导航与边缘节点推荐">
   {toc.length > 0 && (
     <section class="right-card">
-      <div class="right-card-title">本页目录</div>
+      <div class="right-card-title">本页章节目录</div>
       <ul class="toc-list">
         {toc.map((item) => (
           <li class:list={[`toc-depth-${item.depth || 2}`]}>
@@ -29,43 +29,43 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
     </section>
   )}
 
-  <section class="right-card right-featured">
+  <section class="right-card right-featured-gold">
     <div class="featured-head">
-      <span class="badge badge-amber">唯一主推</span>
+      <span class="badge badge-gold">重点推荐</span>
       <span class="featured-ver">2026-12 核验</span>
     </div>
     <div class="featured-brand-row">
-      <img src={featured.logoPath} alt={featured.logoAlt} width="44" height="44" loading="lazy" style="border-radius:10px;object-fit:contain;" />
-      <strong style="color:var(--ink-primary);font-size:1rem;">{featured.name}</strong>
+      <img src={featured.logoPath} alt={featured.logoAlt} width="42" height="42" loading="lazy" style="border-radius:8px;object-fit:contain;background:#fff;" />
+      <strong style="color:#ffffff;font-size:1rem;">{featured.name}</strong>
     </div>
     <p class="featured-desc">
-      全线 IPLC 1x 倍率，月付 ¥22 起（参考优惠码 <code>xk808</code>），提供月付/年付/不限时档位。
+      全线 IPLC 专线 · 1x 透明倍率。月付 ¥22 起（参考优惠码 <code>xk808</code>），提供月付、限时年付及不限时流量包。
     </p>
     <div class="featured-actions">
-      <a href="/airports/bianyuan-jiedian/" class="btn btn-outline btn-sm">查看品牌档案</a>
-      <a href={featured.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
-        官方入口 ↗
+      <a href="/airports/bianyuan-jiedian/" class="btn btn-outline-dark btn-sm">品牌档案</a>
+      <a href={featured.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-gold btn-sm">
+        官网入口 ↗
       </a>
     </div>
   </section>
 
   <section class="right-card">
-    <div class="right-card-title">热门专题与工具</div>
+    <div class="right-card-title">热门专题直达</div>
     <ul class="side-link-list">
       <li><a href="/annual/2027/">2027 机场推荐终极指南</a></li>
-      <li><a href="/rankings/stable/">稳定机场选购专题</a></li>
-      <li><a href="/rankings/budget/">便宜机场真实成本榜</a></li>
+      <li><a href="/rankings/stable/">稳定机场推荐榜</a></li>
+      <li><a href="/rankings/budget/">便宜机场推荐榜</a></li>
+      <li><a href="/rankings/ai/">AI / ChatGPT 机场榜</a></li>
       <li><a href="/tools/price-compare/">套餐价格比较器</a></li>
-      <li><a href="/tools/cost-per-gb/">每 GB 流量成本计算器</a></li>
     </ul>
   </section>
 
   <section class="right-card">
     <div class="right-card-title">最近更新记录</div>
     <ul class="update-list">
-      <li><span class="u-date">12-17</span> <a href="/airports/">12 家机场品牌档案建档核验</a></li>
-      <li><span class="u-date">12-17</span> <a href="/annual/2027/">2027 机场推荐专题上线</a></li>
-      <li><span class="u-date">12-17</span> <a href="/wiki/">60 篇网络线路与协议词条发布</a></li>
+      <li><span class="u-date">12-17</span> <a href="/rankings/">16 大横向榜单矩阵上线</a></li>
+      <li><span class="u-date">12-17</span> <a href="/airports/">12 家品牌真实 Logo 核验</a></li>
+      <li><span class="u-date">12-17</span> <a href="/faq/">FAQ 扩展至 420+ 条</a></li>
     </ul>
   </section>
 </aside>
@@ -79,15 +79,23 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
     box-shadow: var(--shadow-xs);
   }
 
-  .right-featured {
-    border-color: var(--teal-border);
-    box-shadow: var(--shadow-sm);
+  .right-featured-gold {
+    background: linear-gradient(155deg, #101b35 0%, #17274d 100%);
+    border: 1px solid var(--gold-accent);
+    color: rgba(247, 248, 252, 0.9);
+    box-shadow: var(--shadow-md);
+  }
+
+  .right-featured-gold code {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--gold-accent);
+    border-color: rgba(200, 164, 108, 0.35);
   }
 
   .right-card-title {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
-    color: var(--ink-primary);
+    color: var(--ink-obsidian);
     margin-bottom: 0.6rem;
     padding-bottom: 0.45rem;
     border-bottom: 1px solid var(--silver-200);
@@ -101,8 +109,8 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
   }
 
   .featured-ver {
-    font-size: 0.75rem;
-    color: var(--ink-muted);
+    font-size: 0.74rem;
+    color: rgba(229, 234, 244, 0.72);
   }
 
   .featured-brand-row {
@@ -113,10 +121,10 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
   }
 
   .featured-desc {
-    font-size: 0.82rem;
-    color: var(--ink-body);
-    line-height: 1.55;
-    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    color: rgba(229, 234, 244, 0.84);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
   }
 
   .featured-actions {
@@ -125,9 +133,20 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
     gap: 0.45rem;
   }
 
+  .btn-outline-dark {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(229, 234, 244, 0.25);
+  }
+
+  .btn-outline-dark:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
   .btn-sm {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.8rem;
+    padding: 0.38rem 0.5rem;
+    font-size: 0.78rem;
   }
 
   .toc-list,
@@ -139,12 +158,12 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
     display: flex;
     flex-direction: column;
     gap: 0.38rem;
-    font-size: 0.83rem;
+    font-size: 0.81rem;
   }
 
   .toc-depth-3 {
-    padding-left: 0.85rem;
-    font-size: 0.8rem;
+    padding-left: 0.75rem;
+    font-size: 0.78rem;
   }
 
   .toc-list a,
@@ -156,13 +175,13 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
   .toc-list a:hover,
   .side-link-list a:hover,
   .update-list a:hover {
-    color: var(--teal-600);
+    color: var(--accent-blue);
   }
 
   .u-date {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--ink-muted);
     margin-right: 0.25rem;
   }

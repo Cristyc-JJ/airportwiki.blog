@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RANKING_TOPICS, type RankingTopic } from '../../data/rankings/rankingsData';
+import { AIRPORTS } from '../../data/airports/airports';
+
+export function getStaticPaths() {
+  return RANKING_TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+interface Props {
+  topic: RankingTopic;
+}
+
+const { topic } = Astro.props;
+const brands = topic.brandSlugs
+  .map((s) => AIRPORTS.find((a) => a.slug === s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: topic.seoTitle,
+    url: `https://airportwiki.blog/rankings/${topic.slug}/`,
+    description: topic.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: topic.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={topic.seoTitle}
+  description={topic.description}
+  breadcrumbs={[{ label: '分类推荐榜', href: '/rankings/' }, { label: topic.title }]}
+  schemas={schemas}
+>
+  <article class="card" style="padding: 1.85rem;">
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+      <span class="badge badge-blue">独立专题榜单</span>
+      <span class="badge badge-silver">核心关键词：{topic.keyword}</span>
+    </div>
+    <h1>{topic.title}</h1>
+    <p><strong>搜索意图：</strong>{topic.intent}</p>
+
+    <h2>一、本专题核心选购标准</h2>
+    <ul>
+      {topic.criteria.map((c) => <li>{c}</li>)}
+    </ul>
+
+    <h2>二、深度选型分析</h2>
+    <p>{topic.analysis}</p>
+
+    <h2>三、专题收录品牌展示（边缘节点为本站重点推荐）</h2>
+    <div class="table-scroll" style="margin-bottom: 1.25rem;">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>品牌</th><th>线路架构</th><th>定位说明</th><th>档案与官方入口</th></tr>
+        </thead>
+        <tbody>
+          {brands.map((b) => (
+            <tr class={b.isFeatured ? 'row-featured' : ''}>
+              <td>
+                <div style="display:flex;align-items:center;gap:0.55rem;">
+                  <img src={b.logoPath} alt={b.logoAlt} width="34" height="34" style="border-radius:6px;object-fit:contain;" />
+                  <strong>{b.name}</strong>
+                  {b.isFeatured && <span class="badge badge-gold">重点推荐</span>}
+                </div>
+              </td>
+              <td>{b.lineType}</td>
+              <td>{b.positioning}</td>
+              <td>
+                <a href={`/airports/${b.slug}/`}>档案</a> ·{' '}
+                <a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">官网 ↗</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>四、使用限制与客观声明</h2>
+    <p>{topic.limitations}</p>
+
+    <h2>五、本专题常见问题 FAQ</h2>
+    <div style="display:grid;gap:0.65rem;margin-bottom:1.25rem;">
+      {topic.faqs.map((f) => (
+        <details style="border:1px solid var(--silver-200);border-radius:var(--radius-md);padding:0.75rem 0.95rem;background:var(--bg-canvas);" open>
+          <summary style="font-weight:600;color:var(--ink-obsidian);cursor:pointer;">{f.q}</summary>
+          <p style="margin:0.5rem 0 0;font-size:0.9rem;">{f.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <h2>六、相关专题内链</h2>
+    <ul>
+      {topic.related.map((r) => (
+        <li><a href={r.href}>{r.label} →</a></li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .row-featured {
+    background: var(--gold-soft);
+  }
+</style>

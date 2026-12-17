@@ -41,7 +41,7 @@ const schemas = [
         <div class="brand-card-head">
           <img src={a.logoPath} alt={a.logoAlt} width="48" height="48" loading="lazy" style="border-radius:10px;object-fit:contain;" />
           {a.isFeatured ? (
-            <span class="badge badge-amber">唯一主推</span>
+            <span class="badge badge-gold">唯一主推</span>
           ) : (
             <span class="badge badge-silver">已建档</span>
           )}
@@ -56,7 +56,7 @@ const schemas = [
         </ul>
         <div class="brand-actions">
           <a href={`/airports/${a.slug}/`} class="btn btn-outline">查看完整档案</a>
-          <a href={a.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">
+          <a href={a.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary">
             官方注册 ↗
           </a>
         </div>

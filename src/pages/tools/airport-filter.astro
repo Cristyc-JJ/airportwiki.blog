@@ -56,11 +56,11 @@ import { AIRPORTS } from '../../data/airports/airports';
     tbody.innerHTML = list
       .map(
         (a) => `<tr>
-          <td><strong>${a.name}</strong>${a.isFeatured ? ' <span class="badge badge-amber">主推</span>' : ''}</td>
+          <td><strong>${a.name}</strong>${a.isFeatured ? ' <span class="badge badge-gold">主推</span>' : ''}</td>
           <td>${a.lineType}</td>
           <td>${a.multiplierRule}</td>
           <td><a href="/airports/${a.slug}/">档案 →</a></td>
-          <td><a href="${a.registerUrl}" target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+          <td><a href="${a.registerUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer">官网 ↗</a></td>
         </tr>`
       )
       .join('');

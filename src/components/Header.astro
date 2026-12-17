@@ -1,5 +1,5 @@
 ---
-import { TOP_NAV } from '../data/navigation';
+import { TOP_MAIN_NAV, TOP_TOPIC_NAV } from '../data/navigation';
 
 interface Props {
   currentPath?: string;
@@ -9,55 +9,77 @@ const { currentPath = '/' } = Astro.props;
 ---
 
 <header class="site-header">
-  <div class="header-inner">
-    <div class="header-left">
-      <button
-        type="button"
-        class="mobile-menu-btn"
-        aria-label="打开百科导航菜单"
-        aria-expanded="false"
-        aria-controls="wiki-left-drawer"
-        data-drawer-toggle
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-      <a href="/" class="brand-logo" aria-label="机场百科首页">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="5" r="2.5" />
-            <circle cx="5" cy="18" r="2.5" />
-            <circle cx="19" cy="18" r="2.5" />
-            <path d="M10.5 7.2L6.3 15.6M13.5 7.2L17.7 15.6M7.5 18h9" />
-          </svg>
-        </span>
-        <span class="brand-name">机场百科</span>
-      </a>
-    </div>
-
-    <nav class="header-nav" aria-label="主导航">
-      {TOP_NAV.map((item) => (
-        <a
-          href={item.href}
-          class:list={['header-nav-link', { 'is-active': currentPath === item.href }]}
+  <!-- 第一层主导航 -->
+  <div class="header-tier-1">
+    <div class="header-inner">
+      <div class="header-left">
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="打开百科目录树"
+          aria-expanded="false"
+          aria-controls="wiki-left-drawer"
+          data-drawer-toggle
         >
-          {item.label}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <a href="/" class="brand-logo" aria-label="机场百科首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="5" r="2.5" />
+              <circle cx="5" cy="18" r="2.5" />
+              <circle cx="19" cy="18" r="2.5" />
+              <path d="M10.5 7.2L6.3 15.6M13.5 7.2L17.7 15.6M7.5 18h9" />
+            </svg>
+          </span>
+          <span class="brand-name">机场百科</span>
         </a>
-      ))}
-    </nav>
+      </div>
 
-    <div class="header-actions">
-      <a href="/search/" class="header-search-btn" aria-label="全站搜索">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-        <span class="search-btn-label">搜索</span>
-      </a>
+      <nav class="header-main-nav" aria-label="主导航">
+        {TOP_MAIN_NAV.map((item) => {
+          const baseHref = item.href.split('#')[0].split('?')[0];
+          const isActive = currentPath === baseHref;
+          return (
+            <a href={item.href} class:list={['main-nav-link', { 'is-active': isActive }]}>
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="header-actions">
+        <a href="/search/" class="header-search-btn" aria-label="全站搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>全站搜索</span>
+        </a>
+      </div>
     </div>
+  </div>
+
+  <!-- 第二层横向专题导航 -->
+  <div class="header-tier-2">
+    <nav class="topic-nav-scroll" aria-label="专题横向导航">
+      {TOP_TOPIC_NAV.map((topic) => {
+        const isCurrent = currentPath === topic.href;
+        return (
+          <a
+            href={topic.href}
+            class:list={['topic-nav-link', { 'is-current': isCurrent }]}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            {topic.label}
+          </a>
+        );
+      })}
+    </nav>
   </div>
 </header>
 
@@ -66,18 +88,21 @@ const { currentPath = '/' } = Astro.props;
     position: sticky;
     top: 0;
     z-index: 70;
-    height: var(--header-height);
-    background: var(--bg-header);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 18px rgba(16, 27, 53, 0.14);
+  }
+
+  .header-tier-1 {
+    height: var(--header-main-h);
+    background: var(--bg-obsidian);
     color: var(--ink-inverse);
-    box-shadow: 0 2px 12px rgba(11, 31, 58, 0.16);
+    border-bottom: 1px solid rgba(229, 234, 244, 0.12);
   }
 
   .header-inner {
     max-width: var(--max-shell-w);
     height: 100%;
     margin: 0 auto;
-    padding: 0 1.25rem;
+    padding: 0 1.75rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -87,7 +112,7 @@ const { currentPath = '/' } = Astro.props;
   .header-left {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.7rem;
   }
 
   .mobile-menu-btn {
@@ -98,7 +123,7 @@ const { currentPath = '/' } = Astro.props;
     height: 36px;
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(229, 234, 244, 0.2);
     color: #ffffff;
     cursor: pointer;
   }
@@ -109,13 +134,13 @@ const { currentPath = '/' } = Astro.props;
     gap: 0.55rem;
     color: #ffffff;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
 
   .brand-logo:hover {
-    color: var(--teal-500);
+    color: var(--gold-accent);
   }
 
   .brand-mark {
@@ -124,62 +149,111 @@ const { currentPath = '/' } = Astro.props;
     justify-content: center;
     width: 30px;
     height: 30px;
-    border-radius: 8px;
-    background: rgba(18, 184, 166, 0.16);
-    color: var(--teal-500);
-    border: 1px solid rgba(18, 184, 166, 0.35);
+    border-radius: 6px;
+    background: rgba(49, 88, 232, 0.22);
+    color: #8aa5ff;
+    border: 1px solid rgba(49, 88, 232, 0.48);
   }
 
-  .header-nav {
+  .header-main-nav {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.2rem;
     overflow-x: auto;
   }
 
-  .header-nav-link {
-    color: rgba(248, 250, 252, 0.84);
-    font-size: 0.88rem;
+  .main-nav-link {
+    color: rgba(247, 248, 252, 0.84);
+    font-size: 0.86rem;
     font-weight: 500;
-    padding: 0.38rem 0.7rem;
+    padding: 0.4rem 0.65rem;
     border-radius: var(--radius-sm);
     white-space: nowrap;
   }
 
-  .header-nav-link:hover,
-  .header-nav-link.is-active {
+  .main-nav-link:hover,
+  .main-nav-link.is-active {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(49, 88, 232, 0.28);
   }
 
   .header-search-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.38rem 0.75rem;
+    padding: 0.38rem 0.8rem;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(229, 234, 244, 0.2);
     color: #ffffff;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
     white-space: nowrap;
   }
 
   .header-search-btn:hover {
-    background: rgba(18, 184, 166, 0.22);
-    border-color: var(--teal-500);
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
     color: #ffffff;
+  }
+
+  .header-tier-2 {
+    height: var(--header-sub-h);
+    background: #ffffff;
+    border-bottom: 1px solid var(--silver-200);
+  }
+
+  .topic-nav-scroll {
+    max-width: var(--max-shell-w);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topic-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topic-nav-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding: 0.28rem 0.68rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  .topic-nav-link:hover {
+    color: var(--accent-blue);
+    background: var(--accent-blue-soft);
+  }
+
+  .topic-nav-link.is-current {
+    color: #ffffff;
+    background: var(--accent-blue);
+  }
+
+  @media (max-width: 1120px) {
+    .header-inner,
+    .topic-nav-scroll {
+      padding: 0 1rem;
+    }
+    .main-nav-link {
+      padding: 0.35rem 0.48rem;
+      font-size: 0.82rem;
+    }
   }
 
   @media (max-width: 960px) {
     .mobile-menu-btn {
       display: inline-flex;
     }
-    .header-nav {
+    .header-main-nav {
       display: none;
-    }
-    .header-inner {
-      padding: 0 0.85rem;
     }
   }
 </style>

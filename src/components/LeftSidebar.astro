@@ -1,5 +1,5 @@
 ---
-import { LEFT_NAV } from '../data/navigation';
+import { LEFT_TREE } from '../data/navigation';
 
 interface Props {
   currentPath?: string;
@@ -8,35 +8,39 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 ---
 
-<aside id="wiki-left-drawer" class="wiki-left" aria-label="全站百科导航">
+<aside id="wiki-left-drawer" class="wiki-left" aria-label="全站百科分类树">
   <div class="left-nav-head">
-    <span class="left-nav-title">百科目录导航</span>
+    <span class="left-nav-title">百科分类目录</span>
     <button type="button" class="left-close-btn" data-drawer-close aria-label="关闭菜单">✕</button>
   </div>
 
-  <nav class="left-nav-list">
-    {LEFT_NAV.map((cat) => {
-      const isActive = currentPath === cat.href || (cat.href !== '/' && currentPath.startsWith(cat.href));
+  <nav class="left-tree">
+    {LEFT_TREE.map((group) => {
+      const hasCurrent = group.items.some((i) => currentPath === i.href.split('#')[0].split('?')[0]);
       return (
-        <div class="left-nav-group">
-          <a href={cat.href} class:list={['left-nav-link', { 'is-active': isActive }]}>
-            <span>{cat.label}</span>
-          </a>
-          {cat.children && (
-            <ul class="left-subnav">
-              {cat.children.map((sub) => (
+        <details class="tree-group" open={group.defaultOpen || hasCurrent}>
+          <summary class="tree-summary">
+            <span>{group.label}</span>
+            <span class="tree-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <ul class="tree-list">
+            {group.items.map((item) => {
+              const base = item.href.split('#')[0].split('?')[0];
+              const isCurrent = currentPath === base && !item.href.includes('#');
+              return (
                 <li>
                   <a
-                    href={sub.href}
-                    class:list={['left-subnav-link', { 'is-active': currentPath === sub.href }]}
+                    href={item.href}
+                    class:list={['tree-link', { 'is-current': isCurrent }]}
+                    aria-current={isCurrent ? 'page' : undefined}
                   >
-                    {sub.label}
+                    {item.label}
                   </a>
                 </li>
-              ))}
-            </ul>
-          )}
-        </div>
+              );
+            })}
+          </ul>
+        </details>
       );
     })}
   </nav>
@@ -54,74 +58,94 @@ const { currentPath = '/' } = Astro.props;
 
   .left-nav-title {
     font-weight: 700;
-    color: var(--ink-primary);
+    color: var(--ink-obsidian);
     font-size: 0.95rem;
   }
 
   .left-close-btn {
     border: 1px solid var(--silver-300);
     background: var(--silver-100);
-    color: var(--ink-primary);
+    color: var(--ink-obsidian);
     border-radius: var(--radius-sm);
     width: 30px;
     height: 30px;
     cursor: pointer;
   }
 
-  .left-nav-list {
+  .left-tree {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.45rem;
   }
 
-  .left-nav-group {
-    display: flex;
-    flex-direction: column;
+  .tree-group {
+    border-bottom: 1px solid var(--silver-200);
+    padding-bottom: 0.4rem;
   }
 
-  .left-nav-link {
+  .tree-group:last-child {
+    border-bottom: none;
+  }
+
+  .tree-summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.44rem 0.65rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.89rem;
-    font-weight: 600;
-    color: var(--ink-primary);
-  }
-
-  .left-nav-link:hover {
-    background: var(--silver-100);
-    color: var(--teal-600);
-  }
-
-  .left-nav-link.is-active {
-    background: var(--teal-100);
-    color: var(--teal-600);
-  }
-
-  .left-subnav {
+    padding: 0.42rem 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-obsidian);
+    cursor: pointer;
     list-style: none;
-    margin: 0.1rem 0 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .tree-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tree-summary:hover {
+    background: var(--silver-100);
+    color: var(--accent-blue);
+  }
+
+  .tree-chevron {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    transition: transform 0.15s ease;
+  }
+
+  .tree-group:not([open]) .tree-chevron {
+    transform: rotate(-90deg);
+  }
+
+  .tree-list {
+    list-style: none;
+    margin: 0.2rem 0 0.35rem 0.45rem;
     padding: 0 0 0 0.65rem;
     border-left: 1.5px solid var(--silver-200);
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.16rem;
   }
 
-  .left-subnav-link {
+  .tree-link {
     display: block;
-    padding: 0.25rem 0.45rem;
-    font-size: 0.82rem;
+    padding: 0.26rem 0.5rem;
+    font-size: 0.81rem;
     color: var(--ink-muted);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
   }
 
-  .left-subnav-link:hover,
-  .left-subnav-link.is-active {
-    color: var(--teal-600);
-    background: rgba(14, 159, 142, 0.08);
+  .tree-link:hover {
+    color: var(--accent-blue);
+    background: var(--accent-blue-soft);
+  }
+
+  .tree-link.is-current {
+    color: var(--accent-blue);
+    font-weight: 700;
+    background: var(--accent-blue-soft);
   }
 
   @media (max-width: 960px) {

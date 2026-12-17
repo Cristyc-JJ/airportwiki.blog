@@ -25,7 +25,7 @@ const stableList = AIRPORTS.filter((a) =>
         <tbody>
           {stableList.map((a) => (
             <tr>
-              <td><a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a>{a.isFeatured && <span class="badge badge-amber" style="margin-left:0.35rem;">主推</span>}</td>
+              <td><a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a>{a.isFeatured && <span class="badge badge-gold" style="margin-left:0.35rem;">主推</span>}</td>
               <td>{a.lineType}</td>
               <td>{a.pros[0]}</td>
               <td><a href={`/airports/${a.slug}/`}>查看档案 →</a></td>

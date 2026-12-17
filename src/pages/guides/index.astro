@@ -17,7 +17,7 @@ const guides = await getCollection('guides');
     <div class="guides-grid">
       {guides.map((g) => (
         <a href={`/guides/${g.id}/`} class="card guide-card">
-          <span class="badge badge-teal">{g.data.platform}</span>
+          <span class="badge badge-blue">{g.data.platform}</span>
           <h2>{g.data.title}</h2>
           <p>{g.data.description}</p>
         </a>

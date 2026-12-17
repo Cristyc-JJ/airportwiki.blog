@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const relatedBrands = AIRPORTS.filter((a) => entry.data.relatedAirports.includes(a.slug));
+const featured = AIRPORTS.find((a) => a.isFeatured)!;
 
 const schemas = [
   {
@@ -38,58 +39,235 @@ const schemas = [
   toc={entry.data.toc}
   schemas={schemas}
 >
-  <article class="card article-body">
-    <div class="art-meta">
-      <span class="badge badge-teal">{entry.data.categoryLabel}</span>
-      <span>更新：{entry.data.updatedAt}</span>
-      <span>来源：{entry.data.sourceNote}</span>
-    </div>
-    <h1>{entry.data.title}</h1>
+  <article class="card article-reader wiki-main-article">
+    <header class="art-header">
+      <div class="art-badges">
+        <span class="badge badge-blue">{entry.data.categoryLabel}</span>
+        {entry.data.isFlagship && <span class="badge badge-gold">支柱长文</span>}
+      </div>
+      <h1>{entry.data.title}</h1>
+      <div class="art-meta-grid">
+        <span><strong>发布时间：</strong>{entry.data.publishedAt}</span>
+        <span><strong>实质更新：</strong>{entry.data.updatedAt}</span>
+        <span><strong>编辑审核：</strong>机场百科编辑部</span>
+        <span><strong>数据来源：</strong>{entry.data.sourceNote}</span>
+      </div>
+
+      <div class="art-summary-box">
+        <div class="summary-label">核心摘要（GEO/AEO 明确回答）</div>
+        <p>{entry.data.description}</p>
+        <div class="intent-pills">
+          <a href="/rankings/">分类推荐榜</a>
+          <a href="/airports/bianyuan-jiedian/">边缘节点档案</a>
+          <a href="/plans/">套餐数据库</a>
+          <a href="/tools/cost-per-gb/">每 GB 成本计算器</a>
+        </div>
+      </div>
+    </header>
+
+    {entry.data.toc.length > 0 && (
+      <details class="inline-toc" open>
+        <summary>文章章节快速导航（点击展开/折叠）</summary>
+        <ul>
+          {entry.data.toc.map((t) => (
+            <li><a href={`#${t.id}`}>{t.text}</a></li>
+          ))}
+        </ul>
+      </details>
+    )}
+
     <div class="markdown-prose">
       <Content />
     </div>
 
-    {relatedBrands.length > 0 && (
-      <section class="related-brands-box">
-        <h2>文中所涉品牌档案直达</h2>
-        <div class="rel-brand-row">
-          {relatedBrands.map((b) => (
-            <a href={`/airports/${b.slug}/`} class="btn btn-outline">
-              {b.name}档案 →
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
+    <aside class="art-limitation-box">
+      <h3>使用限制与客观核验声明</h3>
+      <p>
+        本文所述线路规格、套餐标价与优惠码均基于 <code>{entry.data.updatedAt}</code> 核验周期的可查公开资料整理，实际下单价格与实时可用节点请以各品牌官网结算页为准；本站不对任何未实测的绝对速率或长期在线率作口头担保。
+      </p>
+    </aside>
+
+    <section class="art-brand-box">
+      <h2>文中所涉品牌资料与官方入口</h2>
+      <div class="rel-brand-cards">
+        {(relatedBrands.length > 0 ? relatedBrands : [featured]).map((b) => (
+          <div class:list={['mini-brand-card', { 'mini-brand-gold': b.isFeatured }]}>
+            <img src={b.logoPath} alt={b.logoAlt} width="40" height="40" loading="lazy" style="border-radius:8px;object-fit:contain;background:#fff;" />
+            <div style="flex:1;min-width:0;">
+              <strong>{b.name}</strong>
+              {b.isFeatured && <span class="badge badge-gold" style="margin-left:0.35rem;">主推</span>}
+              <div style="font-size:0.78rem;color:var(--ink-muted);">{b.lineType}</div>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <a href={`/airports/${b.slug}/`} class="btn btn-outline" style="padding:0.32rem 0.6rem;font-size:0.78rem;">档案</a>
+              <a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary" style="padding:0.32rem 0.6rem;font-size:0.78rem;">官网 ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <footer class="art-bottom-nav">
+      <div><strong>延伸阅读：</strong></div>
+      <div class="bottom-links">
+        <a href="/annual/2027/">2027 机场推荐终极指南</a>
+        <a href="/wiki/">网络线路技术百科（60 词条）</a>
+        <a href="/faq/">常见问题 FAQ（420+ 条）</a>
+        <a href="/changelog/">内容变更记录</a>
+      </div>
+    </footer>
   </article>
 </BaseLayout>
 
 <style>
-  .article-body {
-    padding: 1.5rem 1.65rem;
+  .article-reader {
+    padding: 2rem 2.2rem;
   }
-  .art-meta {
+
+  .art-badges {
+    display: flex;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .art-meta-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.25rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 1.15rem;
+  }
+
+  .art-summary-box {
+    background: var(--accent-blue-soft);
+    border: 1px solid var(--accent-blue-border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .summary-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 0.35rem;
+  }
+
+  .art-summary-box p {
+    margin: 0 0 0.75rem;
+    font-size: 0.94rem;
+    color: var(--ink-obsidian);
+  }
+
+  .intent-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .intent-pills a {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    border: 1px solid var(--silver-300);
+    color: var(--ink-obsidian);
+  }
+
+  .inline-toc {
+    background: var(--bg-canvas);
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .inline-toc summary {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink-obsidian);
+    cursor: pointer;
+  }
+
+  .inline-toc ul {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.28rem;
+    font-size: 0.86rem;
+  }
+
+  .markdown-prose :global(h2) {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--silver-200);
+  }
+
+  .art-limitation-box {
+    margin-top: 1.75rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+  }
+
+  .art-limitation-box h3 {
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .art-limitation-box p {
+    margin: 0;
+    font-size: 0.86rem;
+  }
+
+  .art-brand-box {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--silver-200);
+  }
+
+  .rel-brand-cards {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .mini-brand-card {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-    margin-bottom: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    background: var(--bg-canvas);
   }
-  .markdown-prose :global(h2) {
-    margin-top: 1.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--silver-200);
+
+  .mini-brand-gold {
+    border-color: var(--gold-accent);
+    background: var(--gold-soft);
   }
-  .related-brands-box {
-    margin-top: 1.5rem;
+
+  .art-bottom-nav {
+    margin-top: 1.75rem;
     padding-top: 1rem;
     border-top: 1px solid var(--silver-200);
+    font-size: 0.86rem;
   }
-  .rel-brand-row {
+
+  .bottom-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.9rem;
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 720px) {
+    .article-reader {
+      padding: 1.25rem 1.1rem;
+    }
   }
 </style>

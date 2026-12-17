@@ -1,53 +1,52 @@
 :root {
-  /* 未来网络图鉴 — 统一色彩系统 */
-  --bg-porcelain: #f6f8fa;
+  /* 曜石蓝·铂金科技 V2.0 视觉系统 */
+  --bg-canvas: #f7f8fc;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #eef2f6;
-  --bg-header: #0b1f3a;
-  --bg-header-elevated: #132b4d;
+  --bg-surface-muted: #f0f3fa;
+  --bg-obsidian: #101b35;
+  --bg-obsidian-elevated: #18274a;
 
   /* 文本与墨色 */
-  --ink-primary: #0b1f3a;
-  --ink-secondary: #1e3a5f;
-  --ink-body: #334155;
-  --ink-muted: #64748b;
-  --ink-inverse: #f8fafc;
+  --ink-obsidian: #101b35;
+  --ink-body: #283143;
+  --ink-muted: #5a657d;
+  --ink-inverse: #f7f8fc;
 
-  /* 科技青绿（主强调色） */
-  --teal-600: #0e9f8e;
-  --teal-500: #12b8a6;
-  --teal-100: #e6f7f5;
-  --teal-border: rgba(14, 159, 142, 0.28);
+  /* 科技强调色（曜石蓝体系） */
+  --accent-blue: #3158e8;
+  --accent-blue-hover: #2447cc;
+  --accent-blue-soft: #eef2ff;
+  --accent-blue-border: rgba(49, 88, 232, 0.24);
 
-  /* 金属银灰（边框与结构线） */
-  --silver-100: #f1f5f9;
-  --silver-200: #e2e8f0;
-  --silver-300: #cbd5e1;
-  --silver-400: #94a3b8;
+  /* 商业推荐强调色（边缘节点专属香槟金） */
+  --gold-accent: #c8a46c;
+  --gold-dark: #94723a;
+  --gold-soft: #fbf7ef;
+  --gold-border: rgba(200, 164, 108, 0.48);
 
-  /* 琥珀色（仅用于重点提示与主推标记） */
-  --amber-600: #b45309;
-  --amber-500: #d97706;
-  --amber-100: #fef3c7;
-  --amber-border: rgba(217, 119, 6, 0.35);
+  /* 铂金辅助银色 */
+  --silver-100: #f2f5fb;
+  --silver-200: #e5eaf4;
+  --silver-300: #cfd7e6;
 
-  /* 空间投影 */
-  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.04);
-  --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.05), 0 1px 2px rgba(11, 31, 58, 0.04);
-  --shadow-md: 0 10px 28px rgba(11, 31, 58, 0.08), 0 2px 6px rgba(11, 31, 58, 0.04);
-  --shadow-teal: 0 8px 24px rgba(14, 159, 142, 0.12);
+  /* 空间阴影 */
+  --shadow-xs: 0 1px 2px rgba(16, 27, 53, 0.04);
+  --shadow-sm: 0 4px 14px rgba(16, 27, 53, 0.05), 0 1px 3px rgba(16, 27, 53, 0.03);
+  --shadow-md: 0 14px 36px rgba(16, 27, 53, 0.08), 0 2px 8px rgba(16, 27, 53, 0.04);
+  --shadow-blue: 0 8px 24px rgba(49, 88, 232, 0.18);
 
-  /* 字体与圆角 */
+  /* 排版与圆角（克制圆角，拒绝过度圆润） */
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
 
-  /* 布局尺寸 */
-  --header-height: 58px;
-  --left-sidebar-w: 244px;
-  --right-sidebar-w: 280px;
-  --max-shell-w: 1440px;
+  /* 宽阔桌面布局尺寸 */
+  --max-shell-w: 1720px;
+  --left-sidebar-w: 236px;
+  --right-sidebar-w: 248px;
+  --header-main-h: 60px;
+  --header-sub-h: 44px;
+  --section-gap: 72px;
 }
