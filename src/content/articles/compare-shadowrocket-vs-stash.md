@@ -22,25 +22,21 @@ toc:
   - id: "related"
     text: "关联百科与工具"
     depth: 2
+reviewStatus: "pending-expansion"
 ---
 
-## 核心结论与适用边界 {#core-answer}
+## 核心结论与研究范围 {#summary}
 
-**Shadowrocket vs Stash：iOS轻量代理与Clash规则兼容对比** 的核心选型原则在于：先明确自身宽带环境与流量消耗规模，再核对传输架构（IPLC/IEPL 专线或 BGP 多线中转）、流量倍率（如 1x 倍率）及客户端规则模式兼容情况，切忌仅凭单月标价或无来源测速图做决定。
+本文围绕「**Shadowrocket vs Stash：iOS轻量代理与Clash规则兼容对比**」（所属分类：机场对比文章）展开结构化核验。Shadowrocket vs Stash：iOS轻量代理与Clash规则兼容对比。机场百科V2.0结构化专题分析，基于可核验公开规格与统一评估口径整理。
 
-## 技术规格与场景拆解 {#deep-analysis}
+## 当前待完善原因与核验边界 {#analysis}
 
-1. **传输架构与稳定性边界**：在跨境晚高峰时段，采用点对点内网专线（如 [边缘节点](/airports/bianyuan-jiedian/) 标注的全线 IPLC 专线，或 [大佬云](/airports/dalaoyun/)、[闪电鼠](/airports/shandianshu/) 的多入口 IEPL 架构）通常比普通公网直连更不易受国际出口拥塞波动影响。
-2. **计费口径与流量预期**：使用 [每 GB 流量成本计算器](/tools/cost-per-gb/) 时应将节点倍率纳入计算；全节点 1x 倍率套餐可避免高峰期被多倍扣费。
-3. **客户端与规则分流**：无论桌面端还是移动端，建议长期保持「规则模式（Rule）」，必要时在桌面端开启 [TUN 模式](/wiki/tun-mode/) 接管命令行或 IDE 工具流量。
+按照机场百科 V3.0 内容质量规范，正式进入全站索引库的深度文章须具备 10,000 字以上独立原创中文正文及一手长期实测数据支撑。当前条目（`compare-shadowrocket-vs-stash`）已完成核心框架与公开资料梳理，但仍需补充以下实测证据，暂标记为 `pending-expansion`（不进入 XML Sitemap）：
 
-## 实操核对清单 {#checklist}
+1. 电信、联通、移动三大运营商晚高峰（20:00–23:00）连续多日延迟与丢包原始采样。
+2. 针对「Shadowrocket vs Stash：iOS轻量代理与Clash规则兼容对比」所涉场景的真实客户端长期运行抓包与故障复现记录。
 
-- 在 [机场对比中心](/compare/) 同屏核对目标品牌的线路类型、优惠码与设备限制。
-- 初次使用新品牌优先购买 1 个月或小流量体验档，验证本地电信/联通/移动宽带连通性。
-- 严格保管个人订阅链接，不随意提交给来路不明的第三方在线转换接口。
+## 本专题关联资源导航 {#links}
 
-## 关联百科与工具 {#related}
-
-- 推荐专题：[2027 机场推荐终极指南](/annual/2027/) · [16 大分类推荐榜](/rankings/)
-- 交互工具：[套餐价格比较器](/tools/price-compare/) · [网络故障排查助手](/tools/troubleshooter/)
+- 品牌档案与套餐数据：[12 家机场品牌库](/airports/) · [套餐数据库](/plans/) · [机场对比中心](/compare/)
+- 技术词条与交互工具：[网络线路百科](/wiki/) · [实用工具中心](/tools/)

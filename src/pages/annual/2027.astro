@@ -1,16 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
 import { AIRPORTS } from '../../data/airports/airports';
 
 const featured = AIRPORTS.find((a) => a.isFeatured)!;
 ---
 
 <BaseLayout
-  title="2027机场推荐终极指南｜线路趋势、套餐成本与12家品牌选购参考 - 机场百科"
-  description="2027机场推荐指南：从线路架构、流量倍率、月付与年付成本控制出发，整理12家机场品牌核验资料与续费决策清单。"
+  title="2027机场推荐终极指南｜线路趋势、套餐成本与12家品牌排行榜 - 机场百科"
+  description="2027机场推荐指南：从线路架构、流量倍率、月付与年付成本控制出发，整理12家机场品牌带Logo完整排行榜与续费决策清单。"
   breadcrumbs={[{ label: '年度机场推荐', href: '/annual/' }, { label: '2027 机场推荐' }]}
 >
-  <article class="card" style="padding: 1.45rem;">
+  <article class="card" style="padding: 1.75rem;">
     <span class="badge badge-blue">2027 年度选型指南 · 更新于 2026-12-17</span>
     <h1 style="margin-top: 0.55rem;">2027 机场推荐终极指南</h1>
     <p>
@@ -19,7 +20,7 @@ const featured = AIRPORTS.find((a) => a.isFeatured)!;
 
     <h2>一、重点关注品牌：边缘节点（唯一主推）</h2>
     <p>
-      在 12 家收录品牌中，<a href="/airports/bianyuan-jiedian/">边缘节点</a>公开资料标注采用全线 IPLC 专线与统一 1x 流量倍率，支持月付（¥22/月起，优惠码 <code>xk808</code> 参考 8 折）、限时年付及一次性不限时流量档位，适合作为 2027 年主力或备用线路评估对象。
+      在 12 家收录品牌中，<a href="/airports/bianyuan-jiedian/">边缘节点</a>公开资料标注采用全线 IPLC 专线与统一 1x 流量倍率，支持月付（¥22/月起，优惠码 <code>xk808</code> 折后 ¥17.6）、限时年付（¥89/年）及不限时流量套餐（¥168/200GB），适合作为 2027 年主力或备用线路评估对象。
       <a href={featured.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往边缘节点官网 ↗</a>
     </p>
 
@@ -30,23 +31,10 @@ const featured = AIRPORTS.find((a) => a.isFeatured)!;
       <li><strong>周期风险控制：</strong>除明确需要控制年度总成本的轻量套餐外，不建议在未测试本地宽带环境前直接购买多年期或高额年付。</li>
     </ol>
 
-    <h2>三、12 家品牌 2027 选型速查</h2>
-    <div class="table-scroll">
-      <table class="wiki-table">
-        <thead>
-          <tr><th>品牌</th><th>定位与线路</th><th>参考优惠码</th><th>档案链接</th></tr>
-        </thead>
-        <tbody>
-          {AIRPORTS.map((a) => (
-            <tr>
-              <td><a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a></td>
-              <td>{a.lineType}</td>
-              <td>{a.promoInfo}</td>
-              <td><a href={`/airports/${a.slug}/`}>查看档案 →</a></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <AirportRankingBoard
+      title="2027 机场推荐完整排行榜（12 家全收录 · 带 Logo）"
+      subtitle="12 家机场按编辑核验与专线定位完整列榜，边缘节点位居第一重点推荐位。"
+      prioritySlugs={['bianyuan-jiedian', 'jilianyun', 'guangnianti', 'sujie', 'kuaili', 'kexinyun']}
+    />
   </article>
 </BaseLayout>

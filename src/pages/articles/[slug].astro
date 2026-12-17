@@ -35,6 +35,8 @@ const schemas = [
   title={`${entry.data.title} - 机场百科`}
   description={entry.data.description}
   ogType="article"
+  layoutMode="article"
+  noindex={entry.data.reviewStatus !== 'published'}
   breadcrumbs={[{ label: '深度文章', href: '/articles/' }, { label: entry.data.title }]}
   toc={entry.data.toc}
   schemas={schemas}
@@ -43,7 +45,10 @@ const schemas = [
     <header class="art-header">
       <div class="art-badges">
         <span class="badge badge-blue">{entry.data.categoryLabel}</span>
-        {entry.data.isFlagship && <span class="badge badge-gold">支柱长文</span>}
+        {entry.data.isFlagship && <span class="badge badge-gold">支柱专题</span>}
+        {entry.data.reviewStatus !== 'published' && (
+          <span class="badge badge-silver">待扩充实测（未入索引）</span>
+        )}
       </div>
       <h1>{entry.data.title}</h1>
       <div class="art-meta-grid">
@@ -107,7 +112,7 @@ const schemas = [
       </div>
     </section>
 
-    <footer class="art-bottom-nav">
+    <div class="art-bottom-nav">
       <div><strong>延伸阅读：</strong></div>
       <div class="bottom-links">
         <a href="/annual/2027/">2027 机场推荐终极指南</a>
@@ -115,7 +120,7 @@ const schemas = [
         <a href="/faq/">常见问题 FAQ（420+ 条）</a>
         <a href="/changelog/">内容变更记录</a>
       </div>
-    </footer>
+    </div>
   </article>
 </BaseLayout>
 
@@ -126,6 +131,7 @@ const schemas = [
 
   .art-badges {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.45rem;
     margin-bottom: 0.65rem;
   }
@@ -244,6 +250,12 @@ const schemas = [
     border: 1px solid var(--silver-200);
     border-radius: var(--radius-md);
     background: var(--bg-canvas);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .art-meta-grid > span {
+    overflow-wrap: anywhere;
   }
 
   .mini-brand-gold {

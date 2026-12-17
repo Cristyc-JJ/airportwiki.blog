@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
 import { RANKING_TOPICS, type RankingTopic } from '../../data/rankings/rankingsData';
-import { AIRPORTS } from '../../data/airports/airports';
 
 export function getStaticPaths() {
   return RANKING_TOPICS.map((topic) => ({
@@ -15,9 +15,6 @@ interface Props {
 }
 
 const { topic } = Astro.props;
-const brands = topic.brandSlugs
-  .map((s) => AIRPORTS.find((a) => a.slug === s))
-  .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const schemas = [
   {
@@ -61,33 +58,11 @@ const schemas = [
     <h2>二、深度选型分析</h2>
     <p>{topic.analysis}</p>
 
-    <h2>三、专题收录品牌展示（边缘节点为本站重点推荐）</h2>
-    <div class="table-scroll" style="margin-bottom: 1.25rem;">
-      <table class="wiki-table">
-        <thead>
-          <tr><th>品牌</th><th>线路架构</th><th>定位说明</th><th>档案与官方入口</th></tr>
-        </thead>
-        <tbody>
-          {brands.map((b) => (
-            <tr class={b.isFeatured ? 'row-featured' : ''}>
-              <td>
-                <div style="display:flex;align-items:center;gap:0.55rem;">
-                  <img src={b.logoPath} alt={b.logoAlt} width="34" height="34" style="border-radius:6px;object-fit:contain;" />
-                  <strong>{b.name}</strong>
-                  {b.isFeatured && <span class="badge badge-gold">重点推荐</span>}
-                </div>
-              </td>
-              <td>{b.lineType}</td>
-              <td>{b.positioning}</td>
-              <td>
-                <a href={`/airports/${b.slug}/`}>档案</a> ·{' '}
-                <a href={b.registerUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">官网 ↗</a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <AirportRankingBoard
+      title={`三、${topic.title}完整 12 家品牌排行（带 Logo）`}
+      subtitle="完整收录全部 12 家机场品牌与官方 Logo；边缘节点为本站第一重点推荐，其余按本专题适配度优先排列。"
+      prioritySlugs={topic.brandSlugs}
+    />
 
     <h2>四、使用限制与客观声明</h2>
     <p>{topic.limitations}</p>

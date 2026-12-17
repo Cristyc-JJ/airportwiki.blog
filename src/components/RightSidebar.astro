@@ -17,15 +17,22 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
 
 <aside class="wiki-right" aria-label="辅助导航与边缘节点推荐">
   {toc.length > 0 && (
-    <section class="right-card">
-      <div class="right-card-title">本页章节目录</div>
-      <ul class="toc-list">
+    <section class="right-card" aria-label="文章章节导航">
+      <div class="right-card-head">
+        <span>本页章节目录</span>
+        <span id="read-progress-pct" class="progress-pct">0%</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="read-progress-bar" class="progress-fill"></div>
+      </div>
+      <ul class="toc-list" id="right-toc-list">
         {toc.map((item) => (
           <li class:list={[`toc-depth-${item.depth || 2}`]}>
-            <a href={`#${item.id}`}>{item.text}</a>
+            <a href={`#${item.id}`} data-toc-link={item.id}>{item.text}</a>
           </li>
         ))}
       </ul>
+      <a href="#main-content" class="back-top-link">↑ 返回页面顶部</a>
     </section>
   )}
 
@@ -59,43 +66,107 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
       <li><a href="/tools/price-compare/">套餐价格比较器</a></li>
     </ul>
   </section>
-
-  <section class="right-card">
-    <div class="right-card-title">最近更新记录</div>
-    <ul class="update-list">
-      <li><span class="u-date">12-17</span> <a href="/rankings/">16 大横向榜单矩阵上线</a></li>
-      <li><span class="u-date">12-17</span> <a href="/airports/">12 家品牌真实 Logo 核验</a></li>
-      <li><span class="u-date">12-17</span> <a href="/faq/">FAQ 扩展至 420+ 条</a></li>
-    </ul>
-  </section>
 </aside>
+
+<script>
+  const bar = document.getElementById('read-progress-bar');
+  const pct = document.getElementById('read-progress-pct');
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+
+  if (bar && pct) {
+    const updateProgress = () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      const percent = Math.round(ratio * 100);
+      bar.style.width = `${percent}%`;
+      pct.textContent = `${percent}%`;
+
+      let activeId = '';
+      tocLinks.forEach((link) => {
+        const id = link.dataset.tocLink || '';
+        const target = document.getElementById(id);
+        if (target && target.getBoundingClientRect().top <= 160) {
+          activeId = id;
+        }
+      });
+      tocLinks.forEach((link) => {
+        link.classList.toggle('is-active-toc', link.dataset.tocLink === activeId);
+      });
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+</script>
 
 <style>
   .right-card {
-    background: var(--bg-surface);
+    background: var(--surface-bg);
     border: 1px solid var(--silver-200);
     border-radius: var(--radius-lg);
     padding: 0.95rem 1rem;
     box-shadow: var(--shadow-xs);
   }
 
+  .right-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--heading-primary);
+    margin-bottom: 0.45rem;
+  }
+
+  .progress-pct {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--action-primary);
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--silver-200);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.65rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--action-primary);
+    transition: width 0.1s linear;
+  }
+
+  .back-top-link {
+    display: inline-block;
+    margin-top: 0.65rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--silver-200);
+    width: 100%;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
   .right-featured-gold {
     background: linear-gradient(155deg, #101b35 0%, #17274d 100%);
-    border: 1px solid var(--gold-accent);
-    color: rgba(247, 248, 252, 0.9);
+    border: 1px solid var(--promo-gold);
+    color: var(--footer-text);
     box-shadow: var(--shadow-md);
   }
 
   .right-featured-gold code {
     background: rgba(255, 255, 255, 0.14);
-    color: var(--gold-accent);
+    color: var(--promo-gold);
     border-color: rgba(200, 164, 108, 0.35);
   }
 
   .right-card-title {
     font-size: 0.86rem;
     font-weight: 700;
-    color: var(--ink-obsidian);
+    color: var(--heading-primary);
     margin-bottom: 0.6rem;
     padding-bottom: 0.45rem;
     border-bottom: 1px solid var(--silver-200);
@@ -110,7 +181,7 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
 
   .featured-ver {
     font-size: 0.74rem;
-    color: rgba(229, 234, 244, 0.72);
+    color: var(--footer-text);
   }
 
   .featured-brand-row {
@@ -122,7 +193,7 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
 
   .featured-desc {
     font-size: 0.8rem;
-    color: rgba(229, 234, 244, 0.84);
+    color: var(--footer-text);
     line-height: 1.6;
     margin-bottom: 0.8rem;
   }
@@ -150,8 +221,7 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
   }
 
   .toc-list,
-  .side-link-list,
-  .update-list {
+  .side-link-list {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -167,22 +237,14 @@ const featured = getAirportBySlug('bianyuan-jiedian')!;
   }
 
   .toc-list a,
-  .side-link-list a,
-  .update-list a {
-    color: var(--ink-body);
+  .side-link-list a {
+    color: var(--text-body);
   }
 
   .toc-list a:hover,
   .side-link-list a:hover,
-  .update-list a:hover {
-    color: var(--accent-blue);
-  }
-
-  .u-date {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-    margin-right: 0.25rem;
+  .toc-list a.is-active-toc {
+    color: var(--action-primary);
+    font-weight: 700;
   }
 </style>

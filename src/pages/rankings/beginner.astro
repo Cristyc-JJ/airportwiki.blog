@@ -1,22 +1,26 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
 ---
 
 <BaseLayout
-  title="好用机场推荐｜新手低门槛订阅与客户端一键导入指南 - 机场百科"
-  description="好用机场推荐专题：为新手用户梳理一键订阅导入流程、1x倍率透明计费特点及全平台客户端适配情况。"
+  title="好用机场推荐｜新手低门槛订阅与12家品牌排行榜 - 机场百科"
+  description="好用机场推荐专题：为新手用户梳理一键订阅导入流程、1x倍率透明计费特点及12家机场品牌带Logo完整排行榜。"
   breadcrumbs={[{ label: '分类推荐榜', href: '/rankings/' }, { label: '好用机场专题' }]}
 >
-  <article class="card" style="padding: 1.4rem;">
-    <h1>好用机场专题与新手三步上手</h1>
+  <article class="card" style="padding: 1.75rem;">
+    <h1>好用机场专题与 12 家品牌排行榜</h1>
     <p>对初次使用代理订阅的用户而言，“好用”通常意味着：客户端支持一键导入、流量倍率清晰（最好为 1x）、且遇到故障有基础排查依据。</p>
     <ol>
       <li><strong>第一步：安装主流客户端</strong>（Windows/macOS 推荐 Clash Verge Rev，iOS 推荐 Shadowrocket，全平台可选 Mihomo/sing-box）。</li>
       <li><strong>第二步：优先选择月付或小流量档位试水</strong>，确认本地宽带延迟与常用服务连通性。</li>
       <li><strong>第三步：复制官网订阅链接一键导入</strong>，开启规则模式（Rule）即可日常分流使用。</li>
     </ol>
-    <p style="margin-bottom:0;">
-      参考品牌：<a href="/airports/bianyuan-jiedian/">边缘节点（1x 全线 IPLC）</a> · <a href="/airports/jilianyun/">极连云</a> · <a href="/airports/guangnianti/">光年梯</a> · <a href="/airports/sujie/">速界</a>
-    </p>
+
+    <AirportRankingBoard
+      title="好用与新手友好 12 家机场完整排行榜（带 Logo）"
+      subtitle="全部 12 家品牌均支持 Clash / Shadowrocket / sing-box 主流客户端订阅导入，边缘节点为第一重点推荐。"
+      prioritySlugs={['bianyuan-jiedian', 'jilianyun', 'guangnianti', 'sujie', 'kuaili', 'kexinyun']}
+    />
   </article>
 </BaseLayout>

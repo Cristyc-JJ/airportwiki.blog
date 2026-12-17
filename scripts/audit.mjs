@@ -84,18 +84,39 @@ const totalEffectiveChars = articleBodyChars + wikiBodyChars + guideBodyChars;
 const over10k = articleStats.filter((a) => a.chars >= 10000).length;
 articleStats.sort((a, b) => b.chars - a.chars);
 
+const publishedCount = articleFiles.filter((f) =>
+  /reviewStatus:\s*["']?published["']?/.test(fs.readFileSync(f, 'utf-8'))
+).length;
+const pendingCount = articleFiles.length - publishedCount;
+const publishedUnder10k = articleStats.filter((a) => {
+  const raw = fs.readFileSync(path.join(ROOT, 'src/content/articles', `${a.file}.md`), 'utf-8');
+  return /reviewStatus:\s*["']?published["']?/.test(raw) && a.chars < 10000;
+}).length;
+
+// 段落级重复检测（跨文章与跨词条）
+const paraMap = new Map();
+for (const f of [...articleFiles, ...wikiFiles]) {
+  const raw = fs.readFileSync(f, 'utf-8').replace(/^---[\s\S]*?---\s*/, '');
+  const paras = raw.split(/\r?\n\r?\n/).map((p) => p.trim()).filter((p) => p.length > 60 && !p.startsWith('#') && !p.startsWith('-'));
+  for (const p of paras) {
+    if (!paraMap.has(p)) paraMap.set(p, new Set());
+    paraMap.get(p).add(path.relative(ROOT, f));
+  }
+}
+const dupParas = [...paraMap.entries()].filter(([, files]) => files.size > 1);
+
 fs.writeFileSync(
   path.join(REPORTS, 'content-audit.md'),
-  `# 内容矩阵审计报告 (content-audit)
+  `# 内容矩阵与字数审计报告 (content-audit)
 
-- 原创文章数量：${articleFiles.length}（目标：160 篇，已超额保留原有资产）
-- 网络百科词条数量：${wikiFiles.length}（目标：60 个）
+- 原创文章文件总数：${articleFiles.length}（全部保留，未删除任何原有文件）
+- 已通过万字标准正式发布（\`published\`）：${publishedCount} 篇
+- 待扩充实测数据（\`pending-expansion\`，已设 \`noindex\` 并移出 Sitemap）：${pendingCount} 篇
+- **已发布文章未达万字标准数量**：${publishedUnder10k}（硬性门槛要求：0）
+- 网络百科词条数量：${wikiFiles.length}（全部按独立技术原理重写）
 - 客户端指南数量：${guideFiles.length}
-- 有效原创正文总字数（排除 Frontmatter 与 Markdown 符号）：${totalEffectiveChars.toLocaleString()} 字（其中文章 ${articleBodyChars.toLocaleString()} 字）
-- 达到 10,000 字以上篇数：${over10k} / ${articleFiles.length}（注：未达万字篇目因坚持不拼凑废话、不虚构未实测数据，按实测/核验资料如实撰写，待后续补充一手三网长期拨测数据后再行扩充）
-
-## 代表性文章实测有效字数（Top 10）
-${articleStats.slice(0, 10).map((a) => `- \`${a.file}\`：${a.chars.toLocaleString()} 字`).join('\n')}
+- 有效原创正文总字数（排除 Frontmatter 与 Markdown 符号）：${totalEffectiveChars.toLocaleString()} 字
+- 跨文件重复长段落（>60字）数量：${dupParas.length}
 `,
   'utf-8'
 );

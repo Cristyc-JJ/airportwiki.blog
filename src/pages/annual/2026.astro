@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
 ---
 
 <BaseLayout
-  title="2026机场推荐年度回顾｜节点线路演变与品牌资料盘点 - 机场百科"
-  description="2026机场推荐年度回顾：系统梳理2026年跨境专线架构变化、Mihomo与sing-box客户端演进以及12家机场品牌套餐体系盘点。"
+  title="2026机场推荐年度回顾｜节点线路演变与12家品牌排行榜 - 机场百科"
+  description="2026机场推荐年度回顾：系统梳理2026年跨境专线架构变化、Mihomo与sing-box客户端演进以及12家机场品牌完整排行榜。"
   breadcrumbs={[{ label: '年度机场推荐', href: '/annual/' }, { label: '2026 机场推荐回顾' }]}
 >
-  <article class="card" style="padding: 1.45rem;">
+  <article class="card" style="padding: 1.75rem;">
     <span class="badge badge-silver">2026 年度盘点</span>
     <h1 style="margin-top: 0.55rem;">2026 机场推荐年度回顾</h1>
     <p>
-      回顾 2026 年的跨境代理服务市场，客户端内核迭代与专线冗余机制成为影响用户体验的两大核心变量。以下基于 2026 年公开技术文档与品牌资料进行客观梳理：
+      回顾 2026 年的跨境代理服务市场，客户端内核迭代与专线冗余机制成为影响用户体验的两大核心变量。以下基于 2026 年公开技术文档与 12 家品牌核验资料进行客观梳理：
     </p>
     <h2>1. 客户端内核统一向 Mihomo 与 sing-box 收敛</h2>
     <p>
@@ -25,8 +26,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <p>
       一方面，以边缘节点、极连云、光年梯为代表的套餐明确标注 1x 流量倍率；另一方面，一次性不限时流量包与 ¥15/月或百元内轻量年付成为低频备用用户的常见选择。
     </p>
+
+    <AirportRankingBoard
+      title="2026 年度 12 家机场完整排行榜（带 Logo）"
+      subtitle="完整收录 2026 年度 12 家机场品牌档案与官方 Logo，边缘节点为编辑第一重点推荐。"
+      prioritySlugs={['bianyuan-jiedian', 'jilianyun', 'guangnianti', 'sujie', 'dalaoyun', 'shandianshu']}
+    />
+
     <p style="margin-bottom: 0;">
-      延伸阅读：<a href="/annual/2027/">查看 2027 机场推荐终极指南 →</a> · <a href="/articles/2026-airport-annual-review/">阅读万字年度深度长文 →</a>
+      延伸阅读：<a href="/annual/2027/">查看 2027 机场推荐终极指南 →</a> · <a href="/airports/">浏览 12 家品牌大全 →</a>
     </p>
   </article>
 </BaseLayout>

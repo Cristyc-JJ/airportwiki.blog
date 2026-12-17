@@ -1,0 +1,172 @@
+---
+import { AIRPORTS, type AirportBrand } from '../data/airports/airports';
+import { PLANS } from '../data/plans/plans';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  prioritySlugs?: string[];
+}
+
+const {
+  title = '12 家机场完整推荐排行榜（边缘节点第一推荐）',
+  subtitle = '全站所有推荐榜单均完整收录 12 家机场真实资料与官方 Logo；边缘节点为编辑第一重点推荐，其余品牌按专题适配度与公开参数依次排列。',
+  prioritySlugs = [],
+} = Astro.props;
+
+// 永远保持边缘节点在第一位，其余按 prioritySlugs 优先、再按原序排列，确保 12 家全部上榜
+const featured = AIRPORTS.find((a) => a.isFeatured)!;
+const rest = AIRPORTS.filter((a) => !a.isFeatured);
+const orderedRest: AirportBrand[] = [
+  ...prioritySlugs
+    .filter((s) => s !== featured.slug)
+    .map((s) => rest.find((a) => a.slug === s))
+    .filter((x): x is AirportBrand => Boolean(x)),
+  ...rest.filter((a) => !prioritySlugs.includes(a.slug)),
+];
+const orderedAll = [featured, ...orderedRest];
+
+function getEntryPlanSummary(slug: string): string {
+  const brandPlans = PLANS.filter((p) => p.airportSlug === slug);
+  if (brandPlans.length === 0) return '以官网实时为准';
+  const monthly = brandPlans.filter((p) => p.cycle === 'monthly').sort((a, b) => (a.discountedPriceCny ?? a.priceCny) - (b.discountedPriceCny ?? b.priceCny))[0];
+  if (monthly) {
+    const price = monthly.discountedPriceCny ?? monthly.priceCny;
+    return `¥${price}/月起（${monthly.trafficLabel}）`;
+  }
+  const first = brandPlans[0];
+  return `¥${first.priceCny}（${first.cycleLabel}）`;
+}
+---
+
+<section class="board-wrap" aria-label={title}>
+  <div class="board-head">
+    <h2>{title}</h2>
+    <p>{subtitle}</p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="wiki-table board-table">
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>机场品牌（Logo）</th>
+          <th>线路架构</th>
+          <th>起步套餐参考</th>
+          <th>优惠码</th>
+          <th>档案与官方入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {orderedAll.map((a, idx) => (
+          <tr class={a.isFeatured ? 'board-row-featured' : ''}>
+            <td>
+              <span class:list={['board-rank', { 'board-rank-1': idx === 0 }]}>{idx + 1}</span>
+            </td>
+            <td>
+              <div class="board-brand-cell">
+                <img
+                  src={a.logoPath}
+                  alt={a.logoAlt}
+                  width="40"
+                  height="40"
+                  loading={idx < 4 ? 'eager' : 'lazy'}
+                  class="board-logo"
+                />
+                <div class="board-brand-info">
+                  <a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a>
+                  {a.isFeatured && <span class="badge badge-gold">重点推荐</span>}
+                </div>
+              </div>
+            </td>
+            <td>
+              <div>{a.lineType}</div>
+              <div class="board-sub-meta">倍率：{a.multiplierRule}</div>
+            </td>
+            <td>{getEntryPlanSummary(a.slug)}</td>
+            <td><code>{a.promoInfo.split('（')[0].replace('优惠码 ', '').replace('8 折优惠码 ', '')}</code></td>
+            <td>
+              <div class="board-actions">
+                <a href={`/airports/${a.slug}/`} class="btn btn-outline btn-xs">档案</a>
+                <a
+                  href={a.registerUrl}
+                  target="_blank"
+                  rel="sponsored nofollow noopener noreferrer"
+                  class:list={['btn', 'btn-xs', a.isFeatured ? 'btn-gold' : 'btn-primary']}
+                >
+                  官网 ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .board-wrap {
+    margin: 1.5rem 0;
+  }
+  .board-head h2 {
+    margin-bottom: 0.35rem;
+  }
+  .board-head p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.9rem;
+  }
+  .board-row-featured {
+    background: var(--promo-gold-soft);
+  }
+  .board-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+    background: var(--silver-200);
+    color: var(--heading-primary);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+  .board-rank-1 {
+    background: var(--promo-gold);
+    color: #101b35;
+  }
+  .board-brand-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 155px;
+  }
+  .board-logo {
+    border-radius: 8px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid var(--silver-200);
+    flex-shrink: 0;
+  }
+  .board-brand-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .board-sub-meta {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+  }
+  .board-actions {
+    display: flex;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+  .btn-xs {
+    padding: 0.3rem 0.58rem;
+    font-size: 0.78rem;
+  }
+</style>

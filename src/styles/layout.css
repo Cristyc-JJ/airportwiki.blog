@@ -1,20 +1,26 @@
-/* V2.0 宽阔非对称三栏阅读布局（1720px 容器） */
+/* V3.0 按页面类型自适应布局系统（无负 margin、无全域裁切、零横向溢出） */
 .wiki-shell {
   max-width: var(--max-shell-w);
   margin: 0 auto;
-  padding: 1.75rem 1.75rem 4rem;
+  padding: 1.5rem 1.75rem 3.5rem;
   display: grid;
   grid-template-columns: var(--left-sidebar-w) minmax(0, 1fr) var(--right-sidebar-w);
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: start;
 }
 
+/* 宽版工具/套餐对比布局（无右侧栏，给表格与工具留足宽度） */
+.wiki-shell-wide {
+  grid-template-columns: var(--left-sidebar-w) minmax(0, 1fr);
+}
+
+/* 首页全宽 Hero 配合三栏主体 */
 .wiki-left {
   position: sticky;
   top: calc(var(--header-main-h) + var(--header-sub-h) + 1rem);
   max-height: calc(100vh - var(--header-main-h) - var(--header-sub-h) - 2rem);
   overflow-y: auto;
-  background: var(--bg-surface);
+  background: var(--surface-bg);
   border: 1px solid var(--silver-200);
   border-radius: var(--radius-lg);
   padding: 1rem 0.75rem;
@@ -23,14 +29,21 @@
 
 .wiki-main {
   min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
 }
 
-/* 深度文章阅读宽度自适应优化，避免超宽行长影响阅读 */
-.wiki-main-article {
-  max-width: 920px;
+.wiki-main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 深度文章与百科词条独立阅读容器（舒适行长 + 充裕留白，绝不贴边裁切） */
+.wiki-main-article,
+.wiki-main-wiki {
+  max-width: 900px;
   width: 100%;
 }
 
@@ -41,55 +54,57 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
-/* 面包屑 */
+/* 规范面包屑（消除旧版负 margin 造成的重叠隐患） */
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-  margin-bottom: -2.25rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin: 0 0 -1.5rem;
+  padding: 0.25rem 0;
 }
 
 .breadcrumbs a {
-  color: var(--ink-muted);
+  color: var(--text-secondary);
 }
 
 .breadcrumbs a:hover {
-  color: var(--accent-blue);
+  color: var(--action-primary);
 }
 
 @media (max-width: 1280px) {
   .wiki-shell {
     grid-template-columns: 224px minmax(0, 1fr);
-    gap: 1.5rem;
+    gap: 1.35rem;
     padding: 1.25rem 1.25rem 3rem;
   }
   .wiki-right {
     position: static;
     max-height: none;
     grid-column: 2;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
   }
 }
 
 @media (max-width: 960px) {
-  .wiki-shell {
+  .wiki-shell,
+  .wiki-shell-wide {
     grid-template-columns: minmax(0, 1fr);
-    padding: 1rem 0.9rem 2.75rem;
-    gap: 2.25rem;
+    padding: 1rem 1rem 2.75rem;
+    gap: 1.5rem;
   }
 
   .wiki-main {
-    gap: 2.5rem;
+    gap: 2rem;
   }
 
   .breadcrumbs {
-    margin-bottom: -1.25rem;
+    margin: 0 0 -0.75rem;
   }
 
   .wiki-left {

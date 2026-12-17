@@ -1,5 +1,20 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// 仅允许通过内容审核（reviewStatus: "published"）的正式文章进入 Sitemap
+const articlesDir = path.join(process.cwd(), 'src/content/articles');
+const unpublishedArticlePaths = new Set();
+if (fs.existsSync(articlesDir)) {
+  for (const file of fs.readdirSync(articlesDir)) {
+    if (!file.endsWith('.md')) continue;
+    const raw = fs.readFileSync(path.join(articlesDir, file), 'utf-8');
+    if (!/reviewStatus:\s*["']?published["']?/.test(raw)) {
+      unpublishedArticlePaths.add(`/articles/${file.replace(/\.md$/, '')}/`);
+    }
+  }
+}
 
 export default defineConfig({
   site: 'https://airportwiki.blog',
@@ -7,9 +22,12 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/404') &&
-        !page.includes('/search/'),
+      filter: (page) => {
+        if (page.includes('/404') || page.includes('/search/')) return false;
+        const pathname = new URL(page).pathname;
+        if (unpublishedArticlePaths.has(pathname)) return false;
+        return true;
+      },
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {

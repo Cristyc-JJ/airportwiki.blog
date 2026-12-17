@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportRankingBoard from '../../components/AirportRankingBoard.astro';
 import { PLANS } from '../../data/plans/plans';
 
 const quantifiedPlans = PLANS.filter((p) => p.trafficGb && p.trafficGb > 0)
@@ -11,15 +12,23 @@ const quantifiedPlans = PLANS.filter((p) => p.trafficGb && p.trafficGb > 0)
 ---
 
 <BaseLayout
-  title="性价比机场推荐｜综合单GB成本与线路规格选型指南 - 机场百科"
-  description="高性价比机场推荐专题：按统一单GB价格计算口径，横向对比各品牌已披露具体GB配额的月付与年付套餐。"
+  title="性价比机场推荐｜综合单GB成本与12家品牌排行榜 - 机场百科"
+  description="高性价比机场推荐专题：按统一单GB价格计算口径，完整展示12家机场带Logo排行榜及各品牌主力套餐单GB成本明细。"
   breadcrumbs={[{ label: '分类推荐榜', href: '/rankings/' }, { label: '性价比机场专题' }]}
 >
-  <article class="card" style="padding: 1.4rem;">
-    <h1>高性价比机场专题（按单 GB 成本排序）</h1>
+  <article class="card" style="padding: 1.75rem;">
+    <h1>高性价比机场专题与 12 家品牌排行榜</h1>
     <p>
-      本页仅对公开资料中明确标注了具体 GB 流量额度的套餐进行单 GB 成本计算（<code>标价 ÷ 流量GB</code>），未披露具体 GB 配额的套餐标注为待核验，不参与估算。
+      本页首先完整展示全部 12 家收录机场带 Logo 排行榜，并在下方对已明确披露具体 GB 流量额度的套餐进行单 GB 成本精算（<code>标价 ÷ 流量GB</code>）。
     </p>
+
+    <AirportRankingBoard
+      title="高性价比机场 12 家完整排行榜（带 Logo）"
+      subtitle="边缘节点为第一重点推荐；其余按 1x 透明倍率与大流量单 GB 成本优势优先排序。"
+      prioritySlugs={['bianyuan-jiedian', 'jilianyun', 'guangnianti', 'kuaili', 'sujie', 'kexinyun']}
+    />
+
+    <h2>已披露具体流量额度的套餐单 GB 成本榜</h2>
     <div class="table-scroll">
       <table class="wiki-table">
         <thead>

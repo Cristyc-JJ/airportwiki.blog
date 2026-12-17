@@ -12,22 +12,96 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const allWiki = await getCollection('wiki');
+const wikiMap = new Map(allWiki.map((w) => [w.id, w.data.term]));
+const relatedLinks = entry.data.relatedTerms
+  .map((slug) => ({ slug, term: wikiMap.get(slug) }))
+  .filter((x): x is { slug: string; term: string } => Boolean(x.term));
 ---
 
 <BaseLayout
   title={entry.data.title}
   description={entry.data.description}
   ogType="article"
+  layoutMode="wiki"
   breadcrumbs={[{ label: '网络线路百科', href: '/wiki/' }, { label: entry.data.term }]}
 >
-  <article class="card" style="padding: 1.5rem 1.6rem;">
-    <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;">
+  <article class="card wiki-article-card">
+    <div class="wiki-meta-bar">
       <span class="badge badge-blue">{entry.data.groupLabel}</span>
-      <span style="font-size:0.8rem;color:var(--ink-muted);">核验更新：{entry.data.updatedAt}</span>
+      <span class="wiki-updated">核验更新：{entry.data.updatedAt}</span>
     </div>
     <h1>{entry.data.term}</h1>
     <div class="markdown-prose">
       <Content />
     </div>
+
+    {relatedLinks.length > 0 && (
+      <section class="wiki-related-box">
+        <h2>关联技术词条</h2>
+        <div class="wiki-rel-chips">
+          {relatedLinks.map((item) => (
+            <a href={`/wiki/${item.slug}/`} class="wiki-rel-chip">{item.term} →</a>
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>
+
+<style>
+  .wiki-article-card {
+    padding: 2rem 2.25rem;
+  }
+
+  .wiki-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .wiki-updated {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .markdown-prose :global(h2) {
+    margin-top: 1.85rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--silver-200);
+  }
+
+  .wiki-related-box {
+    margin-top: 1.85rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--silver-200);
+  }
+
+  .wiki-rel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.65rem;
+  }
+
+  .wiki-rel-chip {
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--page-bg);
+    border: 1px solid var(--silver-200);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .wiki-rel-chip:hover {
+    border-color: var(--action-primary);
+  }
+
+  @media (max-width: 720px) {
+    .wiki-article-card {
+      padding: 1.25rem 1.15rem;
+    }
+  }
+</style>

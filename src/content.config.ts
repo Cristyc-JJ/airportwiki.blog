@@ -25,6 +25,7 @@ const articles = defineCollection({
     relatedAirports: z.array(z.string()).default([]),
     relatedWiki: z.array(z.string()).default([]),
     isFlagship: z.boolean().default(false),
+    reviewStatus: z.enum(['published', 'pending-expansion']).default('pending-expansion'),
     toc: z.array(z.object({ id: z.string(), text: z.string(), depth: z.number().optional() })).default([]),
   }),
 });

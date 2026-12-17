@@ -16,6 +16,7 @@ interface Props {
   description: string;
   canonical?: string;
   ogType?: 'website' | 'article';
+  layoutMode?: 'home' | 'article' | 'wiki' | 'wide' | 'standard';
   breadcrumbs?: Crumb[];
   toc?: TocItem[];
   schemas?: Record<string, unknown>[];
@@ -27,6 +28,7 @@ const {
   description,
   canonical,
   ogType = 'website',
+  layoutMode = 'standard',
   breadcrumbs,
   toc = [],
   schemas = [],
@@ -36,6 +38,7 @@ const {
 const siteUrl = 'https://airportwiki.blog';
 const currentPath = Astro.url.pathname;
 const canonicalUrl = canonical || new URL(currentPath, siteUrl).toString();
+const showRight = layoutMode !== 'wide';
 
 const baseSchemas: Record<string, unknown>[] = [
   {
@@ -85,14 +88,14 @@ const allSchemas = [...baseSchemas, ...schemas];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="机场百科" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${siteUrl}/images/hero-network-3d.jpg`} />
+    <meta property="og:image" content={`${siteUrl}/images/hero-obsidian-3d.jpg`} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title="机场百科 RSS" href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
@@ -101,15 +104,22 @@ const allSchemas = [...baseSchemas, ...schemas];
   <body>
     <Header currentPath={currentPath} />
 
-    <div class="wiki-shell">
+    <div class:list={['wiki-shell', { 'wiki-shell-wide': !showRight }]}>
       <LeftSidebar currentPath={currentPath} />
 
-      <main class="wiki-main" id="main-content" data-pagefind-body>
+      <main
+        class:list={[
+          'wiki-main',
+          { 'wiki-main-article': layoutMode === 'article', 'wiki-main-wiki': layoutMode === 'wiki' },
+        ]}
+        id="main-content"
+        data-pagefind-body
+      >
         {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
         <slot />
       </main>
 
-      <RightSidebar toc={toc} />
+      {showRight && <RightSidebar toc={toc} />}
     </div>
 
     <Footer />
