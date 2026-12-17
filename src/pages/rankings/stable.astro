@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../../data/airports/airports';
+
+const stableList = AIRPORTS.filter((a) =>
+  ['bianyuan-jiedian', 'dalaoyun', 'shandianshu', 'yunjiexian', 'liulianyun', 'shenxing-jiasu'].includes(a.slug)
+);
+---
+
+<BaseLayout
+  title="稳定机场推荐｜高可用网络线路与长期稳定选型指南 - 机场百科"
+  description="稳定机场推荐专题：从IPLC/IEPL专线、双入口冗余、多地BGP接入等技术特征出发，梳理适合长期办公与高频使用的机场品牌。"
+  breadcrumbs={[{ label: '分类推荐榜', href: '/rankings/' }, { label: '稳定机场专题' }]}
+>
+  <article class="card" style="padding: 1.4rem;">
+    <h1>稳定机场专题与判断标准</h1>
+    <p>
+      判断一家机场是否适合长期稳定使用，核心看<strong>专线传输架构（IPLC/IEPL）、入口冗余机制与流量倍率透明度</strong>。下表按公开标注的专线架构特征归类（非实测速度排名）：
+    </p>
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>品牌</th><th>线路架构</th><th>核心稳定性特征</th><th>品牌档案</th></tr>
+        </thead>
+        <tbody>
+          {stableList.map((a) => (
+            <tr>
+              <td><a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a>{a.isFeatured && <span class="badge badge-amber" style="margin-left:0.35rem;">主推</span>}</td>
+              <td>{a.lineType}</td>
+              <td>{a.pros[0]}</td>
+              <td><a href={`/airports/${a.slug}/`}>查看档案 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</BaseLayout>

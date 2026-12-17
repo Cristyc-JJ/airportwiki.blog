@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../../data/airports/airports';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const relatedBrands = AIRPORTS.filter((a) => entry.data.relatedAirports.includes(a.slug));
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updatedAt,
+    author: { '@type': 'Organization', name: '机场百科编辑部' },
+    publisher: { '@type': 'Organization', name: '机场百科' },
+    mainEntityOfPage: `https://airportwiki.blog/articles/${entry.id}/`,
+  },
+];
+---
+
+<BaseLayout
+  title={`${entry.data.title} - 机场百科`}
+  description={entry.data.description}
+  ogType="article"
+  breadcrumbs={[{ label: '深度文章', href: '/articles/' }, { label: entry.data.title }]}
+  toc={entry.data.toc}
+  schemas={schemas}
+>
+  <article class="card article-body">
+    <div class="art-meta">
+      <span class="badge badge-teal">{entry.data.categoryLabel}</span>
+      <span>更新：{entry.data.updatedAt}</span>
+      <span>来源：{entry.data.sourceNote}</span>
+    </div>
+    <h1>{entry.data.title}</h1>
+    <div class="markdown-prose">
+      <Content />
+    </div>
+
+    {relatedBrands.length > 0 && (
+      <section class="related-brands-box">
+        <h2>文中所涉品牌档案直达</h2>
+        <div class="rel-brand-row">
+          {relatedBrands.map((b) => (
+            <a href={`/airports/${b.slug}/`} class="btn btn-outline">
+              {b.name}档案 →
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .article-body {
+    padding: 1.5rem 1.65rem;
+  }
+  .art-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+  .markdown-prose :global(h2) {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--silver-200);
+  }
+  .related-brands-box {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--silver-200);
+  }
+  .rel-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+</style>

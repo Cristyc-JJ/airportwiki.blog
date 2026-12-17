@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../../data/airports/airports';
+---
+
+<BaseLayout
+  title="机场对比中心｜12家机场线路、倍率、客户端与优惠码横向比对 - 机场百科"
+  description="机场对比中心提供边缘节点、极连云、光年梯、速界、快狸、可信云等 12 家机场品牌的统一口径参数对比表与双品牌对比工具。"
+  breadcrumbs={[{ label: '机场对比中心' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场对比中心</h1>
+    <p>
+      选择任意两家机场品牌进行同屏参数对照，或浏览下方 12 家品牌全量横向对比矩阵。所有数据均以统一核验口径呈现，未核实字段保留为<code>待核验</code>。
+    </p>
+
+    <div class="compare-picker">
+      <label>
+        <span>品牌 A</span>
+        <select id="cmp-a">
+          {AIRPORTS.map((a, i) => (
+            <option value={a.slug} selected={i === 0}>{a.name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span>品牌 B</span>
+        <select id="cmp-b">
+          {AIRPORTS.map((a, i) => (
+            <option value={a.slug} selected={i === 1}>{a.name}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll" id="cmp-result-wrap" style="margin-bottom: 1.5rem;">
+      <table class="wiki-table" id="cmp-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th id="cmp-th-a">边缘节点</th>
+            <th id="cmp-th-b">极连云</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-tbody"></tbody>
+      </table>
+    </div>
+
+    <h2>12 家品牌全量参数横向矩阵</h2>
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>线路类型</th>
+            <th>倍率规则</th>
+            <th>设备限制</th>
+            <th>参考优惠码</th>
+            <th>详情</th>
+          </tr>
+        </thead>
+        <tbody>
+          {AIRPORTS.map((a) => (
+            <tr>
+              <td><a href={`/airports/${a.slug}/`}><strong>{a.name}</strong></a></td>
+              <td>{a.lineType}</td>
+              <td>{a.multiplierRule}</td>
+              <td>{a.deviceLimit}</td>
+              <td>{a.promoInfo}</td>
+              <td><a href={`/airports/${a.slug}/`}>档案 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ airportsData: AIRPORTS }}>
+  const selA = document.getElementById('cmp-a');
+  const selB = document.getElementById('cmp-b');
+  const thA = document.getElementById('cmp-th-a');
+  const thB = document.getElementById('cmp-th-b');
+  const tbody = document.getElementById('cmp-tbody');
+
+  function renderCompare() {
+    const a = airportsData.find((x) => x.slug === selA.value) || airportsData[0];
+    const b = airportsData.find((x) => x.slug === selB.value) || airportsData[1];
+    thA.textContent = a.name;
+    thB.textContent = b.name;
+    const rows = [
+      ['品牌定位', a.positioning, b.positioning],
+      ['线路架构', a.lineType, b.lineType],
+      ['地区覆盖', a.regions, b.regions],
+      ['流量倍率', a.multiplierRule, b.multiplierRule],
+      ['设备限制', a.deviceLimit, b.deviceLimit],
+      ['优惠信息', a.promoInfo, b.promoInfo],
+      ['最近核验', a.lastVerified, b.lastVerified],
+    ];
+    tbody.innerHTML = rows
+      .map(([k, va, vb]) => `<tr><th>${k}</th><td>${va}</td><td>${vb}</td></tr>`)
+      .join('');
+  }
+
+  selA?.addEventListener('change', renderCompare);
+  selB?.addEventListener('change', renderCompare);
+  renderCompare();
+</script>
+
+<style>
+  .compare-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.9rem 0 1rem;
+  }
+
+  .compare-picker label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .compare-picker select {
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--silver-300);
+    background: #ffffff;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 640px) {
+    .compare-picker {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

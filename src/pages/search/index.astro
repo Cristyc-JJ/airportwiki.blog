@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="全站百科检索 - 机场百科"
+  description="使用 Pagefind 静态全文检索引擎搜索机场百科的12家品牌档案、120篇深度文章、60个技术词条与FAQ。"
+  breadcrumbs={[{ label: '全站检索' }]}
+  noindex={true}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>全站百科检索</h1>
+    <p>支持检索机场品牌名称、套餐价格、IPLC/IEPL 线路词条、客户端教程与故障排查方案。</p>
+    <div id="search-mount" style="margin-top: 1rem;"></div>
+  </section>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.PagefindUI) {
+      var ui = new window.PagefindUI({ element: '#search-mount', showSubResults: true });
+      var q = new URLSearchParams(window.location.search).get('q');
+      if (q) {
+        ui.triggerSearch(q);
+      }
+    }
+  });
+</script>

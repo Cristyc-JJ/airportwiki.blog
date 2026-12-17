@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLANS } from '../../data/plans/plans';
+
+const budgetPlans = PLANS.filter((p) => (p.discountedPriceCny ?? p.priceCny) <= 25 || p.cycle === 'yearly' && p.priceCny <= 100);
+---
+
+<BaseLayout
+  title="便宜机场推荐｜低预算月付与按量付费套餐真实成本拆解 - 机场百科"
+  description="便宜机场推荐专题：盘点¥15/月起步月付、¥89–¥98轻量年付及7折折后¥15.4起售档位，帮助低预算用户避开隐形陷阱。"
+  breadcrumbs={[{ label: '分类推荐榜', href: '/rankings/' }, { label: '便宜机场专题' }]}
+>
+  <article class="card" style="padding: 1.4rem;">
+    <h1>便宜机场专题：低预算套餐与真实成本</h1>
+    <p>
+      低价套餐需重点区分“低门槛月付”与“轻量年付”，并留意是否包含流量倍率限制。以下列出公开参考资料中 25 元以下月付及百元内年付档位：
+    </p>
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐</th><th>周期</th><th>标价 / 折后</th><th>流量</th></tr>
+        </thead>
+        <tbody>
+          {budgetPlans.map((p) => (
+            <tr>
+              <td><a href={`/airports/${p.airportSlug}/`}><strong>{p.airportName}</strong></a></td>
+              <td>{p.planName}</td>
+              <td>{p.cycleLabel}</td>
+              <td>¥{p.priceCny}{p.discountedPriceCny ? `（折后 ¥${p.discountedPriceCny}）` : ''}</td>
+              <td>{p.trafficLabel}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</BaseLayout>

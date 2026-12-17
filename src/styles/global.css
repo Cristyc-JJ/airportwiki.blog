@@ -1,0 +1,244 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background-color: var(--bg-porcelain);
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(18, 184, 166, 0.045) 0, transparent 42%),
+    linear-gradient(to right, rgba(203, 213, 225, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--teal-600);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink-primary);
+  line-height: 1.32;
+  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 0.95rem;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.875em;
+  background: var(--silver-100);
+  color: var(--ink-primary);
+  padding: 0.12rem 0.36rem;
+  border-radius: 4px;
+  border: 1px solid var(--silver-200);
+}
+
+pre {
+  background: var(--bg-header);
+  color: var(--ink-inverse);
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+}
+
+/* 严格限制表格横向滚动在容器内 */
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--silver-200);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 620px;
+}
+
+.wiki-table th,
+.wiki-table td {
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--silver-200);
+  vertical-align: top;
+}
+
+.wiki-table th {
+  background: var(--silver-100);
+  color: var(--ink-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wiki-table tr:last-child td {
+  border-bottom: none;
+}
+
+.wiki-table tbody tr:hover {
+  background: rgba(230, 247, 245, 0.35);
+}
+
+/* 徽章与提示标签 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-teal {
+  background: var(--teal-100);
+  color: var(--teal-600);
+  border: 1px solid var(--teal-border);
+}
+
+.badge-amber {
+  background: var(--amber-100);
+  color: var(--amber-600);
+  border: 1px solid var(--amber-border);
+}
+
+.badge-silver {
+  background: var(--silver-100);
+  color: var(--ink-muted);
+  border: 1px solid var(--silver-200);
+}
+
+.badge-ink {
+  background: var(--bg-header);
+  color: var(--ink-inverse);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--teal-600);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover {
+  background: #0b8779;
+  color: #ffffff;
+  box-shadow: var(--shadow-teal);
+}
+
+.btn-ink {
+  background: var(--bg-header);
+  color: #ffffff;
+}
+
+.btn-ink:hover {
+  background: var(--bg-header-elevated);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--silver-300);
+}
+
+.btn-outline:hover {
+  border-color: var(--teal-600);
+  color: var(--teal-600);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--silver-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

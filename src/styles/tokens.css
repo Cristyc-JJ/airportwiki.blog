@@ -1,0 +1,53 @@
+:root {
+  /* 未来网络图鉴 — 统一色彩系统 */
+  --bg-porcelain: #f6f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eef2f6;
+  --bg-header: #0b1f3a;
+  --bg-header-elevated: #132b4d;
+
+  /* 文本与墨色 */
+  --ink-primary: #0b1f3a;
+  --ink-secondary: #1e3a5f;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --ink-inverse: #f8fafc;
+
+  /* 科技青绿（主强调色） */
+  --teal-600: #0e9f8e;
+  --teal-500: #12b8a6;
+  --teal-100: #e6f7f5;
+  --teal-border: rgba(14, 159, 142, 0.28);
+
+  /* 金属银灰（边框与结构线） */
+  --silver-100: #f1f5f9;
+  --silver-200: #e2e8f0;
+  --silver-300: #cbd5e1;
+  --silver-400: #94a3b8;
+
+  /* 琥珀色（仅用于重点提示与主推标记） */
+  --amber-600: #b45309;
+  --amber-500: #d97706;
+  --amber-100: #fef3c7;
+  --amber-border: rgba(217, 119, 6, 0.35);
+
+  /* 空间投影 */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.04);
+  --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.05), 0 1px 2px rgba(11, 31, 58, 0.04);
+  --shadow-md: 0 10px 28px rgba(11, 31, 58, 0.08), 0 2px 6px rgba(11, 31, 58, 0.04);
+  --shadow-teal: 0 8px 24px rgba(14, 159, 142, 0.12);
+
+  /* 字体与圆角 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* 布局尺寸 */
+  --header-height: 58px;
+  --left-sidebar-w: 244px;
+  --right-sidebar-w: 280px;
+  --max-shell-w: 1440px;
+}

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="内容纠错与资料核验反馈 - 机场百科"
+  description="发现机场套餐价格变更、优惠码失效或字段错误时，如何向机场百科提交内容纠错与来源核验。"
+  breadcrumbs={[{ label: '内容纠错' }]}
+>
+  <article class="card" style="padding: 1.45rem;">
+    <h1>内容纠错与核验反馈</h1>
+    <p>
+      若您发现本站收录的 12 家机场品牌档案、套餐价格、优惠码或技术百科词条存在过期、笔误或死链情况，请按以下格式整理反馈信息：
+    </p>
+    <ul>
+      <li><strong>涉及页面 URL：</strong>例如 <code>https://airportwiki.blog/airports/bianyuan-jiedian/</code></li>
+      <li><strong>待修正字段：</strong>例如套餐价格、流量倍率、优惠码或客户端支持说明</li>
+      <li><strong>官方一手凭证或变更说明：</strong>请附上官网公告截图说明或最新可核验来源</li>
+    </ul>
+    <p>编辑部核实后将在最近一次更新批次中同步修订，并在<a href="/changelog/">更新记录</a>中公开标注。</p>
+  </article>
+</BaseLayout>

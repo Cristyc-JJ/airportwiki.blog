@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const troubleArticles = (await getCollection('articles')).filter((a) => a.data.category === 'troubleshooting');
+---
+
+<BaseLayout
+  title="机场故障排查中心｜订阅失败、节点超时与DNS异常自助诊断 - 机场百科"
+  description="机场故障排查中心：汇集12篇常见网络故障排查指南与交互式网络故障排查助手，快速定位订阅更新失败、节点超时与代理环路问题。"
+  breadcrumbs={[{ label: '故障排查中心' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场故障排查中心</h1>
+    <p>遇到节点全部超时、订阅无法拉取或国内站点变慢时，可先使用交互式诊断工具，或查阅下方专项排查手册。</p>
+    <div style="margin: 0.9rem 0 1.25rem;">
+      <a href="/tools/troubleshooter/" class="btn btn-primary">打开网络故障排查助手 →</a>
+    </div>
+
+    <h2>12 篇故障排查专项指南</h2>
+    <ul class="trouble-list">
+      {troubleArticles.map((a) => (
+        <li>
+          <a href={`/articles/${a.id}/`}><strong>{a.data.title}</strong></a>
+          <p>{a.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .trouble-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .trouble-list li {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--silver-200);
+  }
+  .trouble-list p {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+</style>

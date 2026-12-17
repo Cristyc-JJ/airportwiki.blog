@@ -1,0 +1,169 @@
+---
+import { getAirportBySlug } from '../data/airports/airports';
+
+export interface TocItem {
+  id: string;
+  text: string;
+  depth?: number;
+}
+
+interface Props {
+  toc?: TocItem[];
+}
+
+const { toc = [] } = Astro.props;
+const featured = getAirportBySlug('bianyuan-jiedian')!;
+---
+
+<aside class="wiki-right" aria-label="辅助导航与重点推荐">
+  {toc.length > 0 && (
+    <section class="right-card">
+      <div class="right-card-title">本页目录</div>
+      <ul class="toc-list">
+        {toc.map((item) => (
+          <li class:list={[`toc-depth-${item.depth || 2}`]}>
+            <a href={`#${item.id}`}>{item.text}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="right-card right-featured">
+    <div class="featured-head">
+      <span class="badge badge-amber">唯一主推</span>
+      <span class="featured-ver">2026-12 核验</span>
+    </div>
+    <div class="featured-brand-row">
+      <img src={featured.logoPath} alt={featured.logoAlt} width="44" height="44" loading="lazy" style="border-radius:10px;object-fit:contain;" />
+      <strong style="color:var(--ink-primary);font-size:1rem;">{featured.name}</strong>
+    </div>
+    <p class="featured-desc">
+      全线 IPLC 1x 倍率，月付 ¥22 起（参考优惠码 <code>xk808</code>），提供月付/年付/不限时档位。
+    </p>
+    <div class="featured-actions">
+      <a href="/airports/bianyuan-jiedian/" class="btn btn-outline btn-sm">查看品牌档案</a>
+      <a href={featured.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
+        官方入口 ↗
+      </a>
+    </div>
+  </section>
+
+  <section class="right-card">
+    <div class="right-card-title">热门专题与工具</div>
+    <ul class="side-link-list">
+      <li><a href="/annual/2027/">2027 机场推荐终极指南</a></li>
+      <li><a href="/rankings/stable/">稳定机场选购专题</a></li>
+      <li><a href="/rankings/budget/">便宜机场真实成本榜</a></li>
+      <li><a href="/tools/price-compare/">套餐价格比较器</a></li>
+      <li><a href="/tools/cost-per-gb/">每 GB 流量成本计算器</a></li>
+    </ul>
+  </section>
+
+  <section class="right-card">
+    <div class="right-card-title">最近更新记录</div>
+    <ul class="update-list">
+      <li><span class="u-date">12-17</span> <a href="/airports/">12 家机场品牌档案建档核验</a></li>
+      <li><span class="u-date">12-17</span> <a href="/annual/2027/">2027 机场推荐专题上线</a></li>
+      <li><span class="u-date">12-17</span> <a href="/wiki/">60 篇网络线路与协议词条发布</a></li>
+    </ul>
+  </section>
+</aside>
+
+<style>
+  .right-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-lg);
+    padding: 0.95rem 1rem;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .right-featured {
+    border-color: var(--teal-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .right-card-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--silver-200);
+  }
+
+  .featured-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+  }
+
+  .featured-ver {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .featured-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .featured-desc {
+    font-size: 0.82rem;
+    color: var(--ink-body);
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+
+  .btn-sm {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .toc-list,
+  .side-link-list,
+  .update-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    font-size: 0.83rem;
+  }
+
+  .toc-depth-3 {
+    padding-left: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .toc-list a,
+  .side-link-list a,
+  .update-list a {
+    color: var(--ink-body);
+  }
+
+  .toc-list a:hover,
+  .side-link-list a:hover,
+  .update-list a:hover {
+    color: var(--teal-600);
+  }
+
+  .u-date {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin-right: 0.25rem;
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+import { LEFT_NAV } from '../data/navigation';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<aside id="wiki-left-drawer" class="wiki-left" aria-label="全站百科导航">
+  <div class="left-nav-head">
+    <span class="left-nav-title">百科目录导航</span>
+    <button type="button" class="left-close-btn" data-drawer-close aria-label="关闭菜单">✕</button>
+  </div>
+
+  <nav class="left-nav-list">
+    {LEFT_NAV.map((cat) => {
+      const isActive = currentPath === cat.href || (cat.href !== '/' && currentPath.startsWith(cat.href));
+      return (
+        <div class="left-nav-group">
+          <a href={cat.href} class:list={['left-nav-link', { 'is-active': isActive }]}>
+            <span>{cat.label}</span>
+          </a>
+          {cat.children && (
+            <ul class="left-subnav">
+              {cat.children.map((sub) => (
+                <li>
+                  <a
+                    href={sub.href}
+                    class:list={['left-subnav-link', { 'is-active': currentPath === sub.href }]}
+                  >
+                    {sub.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      );
+    })}
+  </nav>
+</aside>
+
+<style>
+  .left-nav-head {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--silver-200);
+  }
+
+  .left-nav-title {
+    font-weight: 700;
+    color: var(--ink-primary);
+    font-size: 0.95rem;
+  }
+
+  .left-close-btn {
+    border: 1px solid var(--silver-300);
+    background: var(--silver-100);
+    color: var(--ink-primary);
+    border-radius: var(--radius-sm);
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+  }
+
+  .left-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .left-nav-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .left-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.44rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.89rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .left-nav-link:hover {
+    background: var(--silver-100);
+    color: var(--teal-600);
+  }
+
+  .left-nav-link.is-active {
+    background: var(--teal-100);
+    color: var(--teal-600);
+  }
+
+  .left-subnav {
+    list-style: none;
+    margin: 0.1rem 0 0.35rem 0.75rem;
+    padding: 0 0 0 0.65rem;
+    border-left: 1.5px solid var(--silver-200);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .left-subnav-link {
+    display: block;
+    padding: 0.25rem 0.45rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    border-radius: 4px;
+  }
+
+  .left-subnav-link:hover,
+  .left-subnav-link.is-active {
+    color: var(--teal-600);
+    background: rgba(14, 159, 142, 0.08);
+  }
+
+  @media (max-width: 960px) {
+    .left-nav-head {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+{
+  "name": "airportwiki-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "机场百科 (airportwiki.blog) - 机场推荐与网络服务百科平台",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && npx pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "audit": "node scripts/audit.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pagefind": "^1.3.0",
+    "typescript": "^5.8.2"
+  }
+}

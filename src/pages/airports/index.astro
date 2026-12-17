@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../../data/airports/airports';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '机场品牌库｜12家机场品牌完整档案与核验资料',
+    url: 'https://airportwiki.blog/airports/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: AIRPORTS.map((a, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: a.name,
+      url: `https://airportwiki.blog/airports/${a.slug}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="机场品牌库｜12家机场品牌完整档案与核验资料 - 机场百科"
+  description="机场百科收录边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速共12家机场品牌档案与核验资料。"
+  breadcrumbs={[{ label: '机场品牌库' }]}
+  schemas={schemas}
+>
+  <section class="card" style="padding: 1.4rem;">
+    <h1>机场品牌库（12家收录品牌档案）</h1>
+    <p>
+      本品牌库统一收录 12 家机场服务品牌的公开参数、套餐结构、线路类型、客户端兼容性与官方注册入口。边缘节点为本站唯一重点推荐品牌；其余 11 家按统一档案标准完整收录，未核实字段均标注为<code>待核验</code>。
+    </p>
+  </section>
+
+  <div class="brand-grid">
+    {AIRPORTS.map((a) => (
+      <article class:list={['card brand-card', { 'brand-card-featured': a.isFeatured }]}>
+        <div class="brand-card-head">
+          <img src={a.logoPath} alt={a.logoAlt} width="48" height="48" loading="lazy" style="border-radius:10px;object-fit:contain;" />
+          {a.isFeatured ? (
+            <span class="badge badge-amber">唯一主推</span>
+          ) : (
+            <span class="badge badge-silver">已建档</span>
+          )}
+        </div>
+        <h2><a href={`/airports/${a.slug}/`}>{a.name}</a></h2>
+        <p class="brand-pos">{a.positioning}</p>
+        <p class="brand-intro">{a.intro}</p>
+        <ul class="brand-meta">
+          <li><strong>线路架构：</strong>{a.lineType}</li>
+          <li><strong>流量倍率：</strong>{a.multiplierRule}</li>
+          <li><strong>最近核验：</strong>{a.lastVerified}</li>
+        </ul>
+        <div class="brand-actions">
+          <a href={`/airports/${a.slug}/`} class="btn btn-outline">查看完整档案</a>
+          <a href={a.registerUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">
+            官方注册 ↗
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .brand-card {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .brand-card-featured {
+    border-color: var(--teal-border);
+    background: linear-gradient(180deg, #ffffff 0%, #f4fbfa 100%);
+  }
+
+  .brand-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .brand-card h2 {
+    margin: 0.25rem 0 0;
+    font-size: 1.2rem;
+  }
+
+  .brand-pos {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--teal-600);
+  }
+
+  .brand-intro {
+    font-size: 0.88rem;
+    margin: 0;
+    flex: 1;
+  }
+
+  .brand-meta {
+    list-style: none;
+    padding: 0.6rem 0 0;
+    margin: 0;
+    border-top: 1px solid var(--silver-200);
+    font-size: 0.82rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .brand-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 820px) {
+    .brand-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

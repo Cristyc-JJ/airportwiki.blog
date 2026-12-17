@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /404
+Disallow: /404.html
+
+User-agent: bingbot
+Allow: /
+Disallow: /search/
+Disallow: /404
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://airportwiki.blog/sitemap-index.xml

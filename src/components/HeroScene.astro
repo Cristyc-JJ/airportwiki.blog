@@ -1,0 +1,245 @@
+---
+interface Props {
+  h1: string;
+  subtitle?: string;
+}
+
+const {
+  h1,
+  subtitle = '以实测与可核验公开资料为基准，系统梳理 12 家机场品牌档案、IPLC/IEPL 线路架构、套餐真实单价与全平台客户端配置规范。',
+} = Astro.props;
+---
+
+<section class="hero-stage card" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="node-pulse-dot" aria-hidden="true"></span>
+        <span>未来网络图鉴 · 2026–2027 百科全书</span>
+      </div>
+      <h1 id="hero-title">{h1}</h1>
+      <p class="hero-desc">{subtitle}</p>
+
+      <form class="hero-search" action="/search/" method="get" role="search">
+        <label for="hero-q" class="sr-only">搜索机场品牌、套餐价格、线路或教程</label>
+        <input
+          id="hero-q"
+          name="q"
+          type="search"
+          placeholder="搜索品牌（如 边缘节点）、线路（IPLC）或客户端（Clash）..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">检索百科</button>
+      </form>
+
+      <div class="hero-quick-nav">
+        <a href="/annual/2027/" class="quick-pill">2027 机场推荐</a>
+        <a href="/rankings/stable/" class="quick-pill">稳定机场</a>
+        <a href="/rankings/budget/" class="quick-pill">便宜机场</a>
+        <a href="/airports/" class="quick-pill">12 家品牌档案</a>
+        <a href="/tools/" class="quick-pill">8 个交互工具</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-parallax-stage>
+      <div class="hero-layer-bg" aria-hidden="true"></div>
+      <div class="hero-frame" data-parallax-layer="0.06">
+        <img
+          src="/images/hero-network-3d.jpg"
+          alt="未来网络图鉴：精密光模块与多层透明网络架构三维示意图"
+          width="960"
+          height="540"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-float-card hero-float-top" data-parallax-layer="-0.08">
+        <span class="float-label">传输架构</span>
+        <span class="float-val">IPLC / IEPL / BGP</span>
+      </div>
+      <div class="hero-float-card hero-float-bottom" data-parallax-layer="0.1">
+        <span class="float-label">核验收录</span>
+        <span class="float-val">12 品牌 · 60 词条</span>
+      </div>
+      <div class="fiber-line hero-fiber" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    const layers = document.querySelectorAll<HTMLElement>('[data-parallax-layer]');
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, 420);
+          layers.forEach((el) => {
+            const factor = parseFloat(el.dataset.parallaxLayer || '0');
+            el.style.transform = `translate3d(0, ${(y * factor).toFixed(1)}px, 0)`;
+          });
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+  }
+</script>
+
+<style>
+  .hero-stage {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem 1.6rem;
+    background: linear-gradient(155deg, #ffffff 0%, #f4f8fb 65%, #eaf4f3 100%);
+    border-color: var(--silver-200);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.98fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--teal-600);
+    background: var(--teal-100);
+    border: 1px solid var(--teal-border);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-desc {
+    font-size: 0.96rem;
+    color: var(--ink-body);
+    margin-bottom: 1.05rem;
+  }
+
+  .hero-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.62rem 0.85rem;
+    border: 1px solid var(--silver-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: #ffffff;
+    color: var(--ink-primary);
+  }
+
+  .hero-search input:focus {
+    outline: 2px solid var(--teal-border);
+    border-color: var(--teal-600);
+  }
+
+  .hero-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .quick-pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--silver-200);
+    color: var(--ink-secondary);
+  }
+
+  .quick-pill:hover {
+    border-color: var(--teal-600);
+    color: var(--teal-600);
+    background: var(--teal-100);
+  }
+
+  .hero-visual {
+    position: relative;
+    padding: 0.6rem;
+    perspective: 900px;
+  }
+
+  .hero-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--silver-200);
+    box-shadow: var(--shadow-md);
+    background: #f4f7fa;
+  }
+
+  .hero-frame img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .hero-float-card {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    padding: 0.42rem 0.72rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+  }
+
+  .hero-float-top {
+    top: 0;
+    right: 0.2rem;
+  }
+
+  .hero-float-bottom {
+    bottom: 0.1rem;
+    left: 0.2rem;
+  }
+
+  .float-label {
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .float-val {
+    font-size: 0.78rem;
+    color: var(--ink-primary);
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  .hero-fiber {
+    margin-top: 0.65rem;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 860px) {
+    .hero-stage {
+      padding: 1.1rem;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-search {
+      flex-direction: column;
+    }
+  }
+</style>

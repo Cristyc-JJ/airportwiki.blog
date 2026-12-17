@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="网络故障排查助手 - 机场百科"
+  description="选择当前遇到的订阅更新失败、全部节点Timeout、国内网站变慢或终端命令行不走代理等症状，获取逐步排查方案。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '网络故障排查助手' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>网络故障排查助手</h1>
+    <p>选择当前最符合你情况的异常现象，获取优先排查顺序：</p>
+    <div style="margin: 0.9rem 0;">
+      <select id="ts-sel" style="width:100%;max-width:460px;padding:0.6rem;border:1px solid var(--silver-300);border-radius:var(--radius-sm);">
+        <option value="sub">1. 导入或更新订阅失败（Timeout / 403 / TLS 错误）</option>
+        <option value="timeout">2. 所有节点测速显示 Timeout 但不知是否真断线</option>
+        <option value="slowcn">3. 开启代理后国内网站变慢或图片加载卡顿</option>
+        <option value="cli">4. 浏览器正常，但 Git / npm / curl 终端无法连接</option>
+        <option value="sleep">5. 电脑休眠唤醒后突然全面断网</option>
+      </select>
+    </div>
+    <div id="ts-out" class="ts-result"></div>
+  </section>
+</BaseLayout>
+
+<script>
+  const cases: Record<string, { title: string; steps: string[]; link: string }> = {
+    sub: {
+      title: '订阅更新失败排查清单',
+      steps: [
+        '先关闭系统代理/TUN 开关再点击更新，避免订阅请求通过已失效旧节点形成回环。',
+        '检查操作系统日期与时间是否开启“自动同步”，时间偏差超过 60 秒会引发 TLS 握手失败。',
+        '若仍无法拉取，登录机场官网确认是否更换了最新订阅域名，或切换手机热点测试是否被本地 DNS 污染。',
+      ],
+      link: '/articles/trouble-subscription-update-fail/',
+    },
+    timeout: {
+      title: '节点测速 Timeout 排查清单',
+      steps: [
+        '先直接开启规则模式并在浏览器访问测试站点，确认是否为防火墙屏蔽了测速 URL 而实际节点可用。',
+        '登录机场仪表盘检查当月流量是否已耗尽或套餐是否已过期。',
+        '核对同时在线设备数是否超出品牌限制，必要时重置订阅链接。',
+      ],
+      link: '/articles/trouble-all-nodes-timeout/',
+    },
+    slowcn: {
+      title: '国内网站变慢修复步骤',
+      steps: [
+        '确认客户端模式为「规则模式（Rule）」而非「全局模式（Global）」。',
+        '更新客户端内置的 GeoIP / GeoSite 规则数据库与 Rule Provider。',
+        '检查浏览器是否开启了自带的安全 DNS（DoH）绕过了本地分流规则。',
+      ],
+      link: '/articles/trouble-china-sites-slow/',
+    },
+    cli: {
+      title: '终端命令行不走代理解决方法',
+      steps: [
+        '在 Clash Verge Rev 或 sing-box 中直接开启「TUN 模式（虚拟网卡）」。',
+        '若不便开启 TUN 模式，可在终端设置 `http_proxy` 与 `https_proxy` 环境变量指向本地代理端口（如 7897/7890）。',
+      ],
+      link: '/articles/guide-terminal-git-npm-proxy/',
+    },
+    sleep: {
+      title: '休眠唤醒断网恢复步骤',
+      steps: [
+        '在客户端关闭再重新开启「TUN 模式」或「系统代理」以重建虚拟网卡路由表。',
+        '若系统完全无法直连网页，检查 Windows/macOS 系统代理设置中是否残留了无效代理端口。',
+      ],
+      link: '/articles/trouble-sleep-wake-disconnect/',
+    },
+  };
+
+  const sel = document.getElementById('ts-sel') as HTMLSelectElement;
+  const out = document.getElementById('ts-out')!;
+
+  function render() {
+    const item = cases[sel.value] || cases.sub;
+    out.innerHTML = `
+      <h2 style="font-size:1.1rem;margin-bottom:0.5rem;">${item.title}</h2>
+      <ol style="margin:0 0 0.75rem;padding-left:1.2rem;display:grid;gap:0.4rem;">
+        ${item.steps.map((s) => `<li>${s}</li>`).join('')}
+      </ol>
+      <a href="${item.link}" style="font-weight:600;color:var(--teal-600);">阅读完整专项排障教程 →</a>
+    `;
+  }
+  sel.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .ts-result {
+    padding: 1.05rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-porcelain);
+    border: 1px solid var(--silver-200);
+  }
+</style>

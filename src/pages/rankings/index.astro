@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="机场分类推荐榜｜按稳定、便宜、性价比、新手好用场景分类 - 机场百科"
+  description="机场百科分类推荐榜：不将商业展示顺序冒充性能排名，按稳定机场、便宜机场、高性价比机场、新手好用机场四大场景透明分类。"
+  breadcrumbs={[{ label: '分类推荐榜' }]}
+>
+  <section class="card" style="padding: 1.4rem;">
+    <h1>机场分类推荐榜</h1>
+    <p>
+      机场百科坚持<strong>不以商业推广顺序冒充实测性能排名</strong>的原则，所有分类榜单均基于公开套餐参数、线路架构标注与适用人群特征进行客观归类。
+    </p>
+    <div class="rank-grid">
+      <a href="/rankings/stable/" class="card rank-card">
+        <span class="badge badge-ink">场景一</span>
+        <h2>稳定机场专题</h2>
+        <p>关注 IPLC/IEPL 专线、双入口冗余及多地 BGP 接入方案。</p>
+      </a>
+      <a href="/rankings/budget/" class="card rank-card">
+        <span class="badge badge-teal">场景二</span>
+        <h2>便宜机场专题</h2>
+        <p>整理 ¥15/月起步月付、¥89–¥98 轻量年付及折后低价入门方案。</p>
+      </a>
+      <a href="/rankings/value/" class="card rank-card">
+        <span class="badge badge-amber">场景三</span>
+        <h2>性价比机场专题</h2>
+        <p>聚焦 100GB–500GB 主力档位的单 GB 成本、1x 倍率与多端共享能力。</p>
+      </a>
+      <a href="/rankings/beginner/" class="card rank-card">
+        <span class="badge badge-silver">场景四</span>
+        <h2>好用与新手专题</h2>
+        <p>筛选主流客户端一键订阅友好、计费规则清晰的入门方案。</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .rank-card {
+    padding: 1.15rem;
+    color: inherit;
+  }
+  .rank-card h2 {
+    margin: 0.45rem 0 0.4rem;
+    font-size: 1.15rem;
+  }
+  .rank-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 720px) {
+    .rank-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

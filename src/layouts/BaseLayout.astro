@@ -1,0 +1,136 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/layout.css';
+import '../styles/motion.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LeftSidebar from '../components/LeftSidebar.astro';
+import RightSidebar, { type TocItem } from '../components/RightSidebar.astro';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: Crumb[];
+  toc?: TocItem[];
+  schemas?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  breadcrumbs,
+  toc = [],
+  schemas = [],
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://airportwiki.blog';
+const currentPath = Astro.url.pathname;
+const canonicalUrl = canonical || new URL(currentPath, siteUrl).toString();
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '机场百科',
+    url: siteUrl,
+    logo: `${siteUrl}/logos/bianyuan-jiedian.webp`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '机场百科',
+    url: siteUrl,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  baseSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteUrl}/` },
+      ...breadcrumbs.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: b.label,
+        ...(b.href ? { item: new URL(b.href, siteUrl).toString() } : {}),
+      })),
+    ],
+  });
+}
+
+const allSchemas = [...baseSchemas, ...schemas];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="机场百科" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}/images/hero-network-3d.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="机场百科 RSS" href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <JsonLd data={allSchemas} />
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+
+    <div class="wiki-shell">
+      <LeftSidebar currentPath={currentPath} />
+
+      <main class="wiki-main" id="main-content" data-pagefind-body>
+        {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+        <slot />
+      </main>
+
+      <RightSidebar toc={toc} />
+    </div>
+
+    <Footer />
+
+    <script>
+      const drawer = document.getElementById('wiki-left-drawer');
+      const toggleBtn = document.querySelector('[data-drawer-toggle]');
+      const closeBtn = document.querySelector('[data-drawer-close]');
+
+      const setOpen = (open: boolean) => {
+        if (!drawer || !toggleBtn) return;
+        drawer.classList.toggle('is-open', open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      toggleBtn?.addEventListener('click', () => {
+        const isOpen = drawer?.classList.contains('is-open');
+        setOpen(!isOpen);
+      });
+
+      closeBtn?.addEventListener('click', () => setOpen(false));
+    </script>
+  </body>
+</html>

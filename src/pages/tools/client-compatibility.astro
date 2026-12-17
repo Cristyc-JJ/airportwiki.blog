@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../../data/airports/airports';
+
+const clients = ['Clash Verge Rev', 'Mihomo', 'Shadowrocket', 'sing-box', 'v2rayN', 'Hiddify', 'Stash', 'Loon', 'Surge'];
+---
+
+<BaseLayout
+  title="机场客户端兼容性查询器 - 机场百科"
+  description="选择客户端名称，实时查询 12 家收录机场品牌的兼容适配情况并直达对应配置教程。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '机场客户端兼容性查询器' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场客户端兼容性查询器</h1>
+    <div style="margin: 1rem 0;">
+      <label style="display:flex;flex-direction:column;gap:0.35rem;max-width:340px;font-weight:600;font-size:0.85rem;">
+        <span>选择你正在使用的客户端</span>
+        <select id="cc-sel" style="padding:0.55rem;border:1px solid var(--silver-300);border-radius:var(--radius-sm);">
+          {clients.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </label>
+    </div>
+    <div id="cc-out" class="table-scroll"></div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ airportsData: AIRPORTS }}>
+  const sel = document.getElementById('cc-sel');
+  const out = document.getElementById('cc-out');
+
+  function render() {
+    const c = sel.value;
+    const matched = airportsData.filter((a) => a.clients.includes(c));
+    out.innerHTML = `<table class="wiki-table">
+      <thead><tr><th>品牌</th><th>兼容状态</th><th>线路架构</th><th>档案</th></tr></thead>
+      <tbody>
+        ${matched
+          .map(
+            (a) => `<tr>
+              <td><strong>${a.name}</strong></td>
+              <td><span class="badge badge-teal">支持 ${c}</span></td>
+              <td>${a.lineType}</td>
+              <td><a href="/airports/${a.slug}/">查看档案 →</a></td>
+            </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>`;
+  }
+  sel?.addEventListener('change', render);
+  render();
+</script>

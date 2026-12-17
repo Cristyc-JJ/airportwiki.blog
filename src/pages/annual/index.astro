@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="年度机场推荐｜2027机场推荐指南与2026年度回顾 - 机场百科"
+  description="机场百科年度机场推荐专栏，汇总2027机场推荐选型指引与2026年度机场线路、协议及套餐体系演变回顾。"
+  breadcrumbs={[{ label: '年度机场推荐' }]}
+>
+  <section class="card" style="padding: 1.4rem;">
+    <h1>年度机场推荐专题</h1>
+    <p>
+      年度专题按时间维度区分<strong>已核验的 2026 年度资料盘点</strong>与<strong>面向 2027 年的续费与选型策略</strong>，不虚构任何尚未发生的 2027 年度测试结果。
+    </p>
+    <div class="annual-cards">
+      <a href="/annual/2027/" class="card annual-box">
+        <span class="badge badge-teal">2027 选型前瞻</span>
+        <h2>2027 机场推荐终极指南</h2>
+        <p>面向 2027 年的套餐单价预算、IPLC/IEPL 专线判断标准与 12 家品牌续费核验清单。</p>
+      </a>
+      <a href="/annual/2026/" class="card annual-box">
+        <span class="badge badge-silver">2026 年度回顾</span>
+        <h2>2026 机场推荐年度回顾</h2>
+        <p>系统盘点 2026 年 Mihomo/sing-box 内核普及、双入口专线冗余及 1x 倍率透明计费趋势。</p>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .annual-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .annual-box {
+    padding: 1.15rem;
+    color: inherit;
+  }
+  .annual-box h2 {
+    margin: 0.5rem 0 0.45rem;
+    font-size: 1.2rem;
+  }
+  .annual-box p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 720px) {
+    .annual-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

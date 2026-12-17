@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('wiki');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  ogType="article"
+  breadcrumbs={[{ label: '网络线路百科', href: '/wiki/' }, { label: entry.data.term }]}
+>
+  <article class="card" style="padding: 1.5rem 1.6rem;">
+    <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.65rem;">
+      <span class="badge badge-teal">{entry.data.groupLabel}</span>
+      <span style="font-size:0.8rem;color:var(--ink-muted);">核验更新：{entry.data.updatedAt}</span>
+    </div>
+    <h1>{entry.data.term}</h1>
+    <div class="markdown-prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

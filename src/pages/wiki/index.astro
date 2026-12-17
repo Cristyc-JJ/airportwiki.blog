@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allWiki = await getCollection('wiki');
+const groups = [
+  { id: 'line', title: '网络线路与传输指标', items: allWiki.filter((w) => w.data.group === 'line') },
+  { id: 'protocol', title: '网络代理与加密协议', items: allWiki.filter((w) => w.data.group === 'protocol') },
+  { id: 'client', title: '主流代理客户端与内核', items: allWiki.filter((w) => w.data.group === 'client') },
+  { id: 'usage', title: '订阅、计费与分流机制', items: allWiki.filter((w) => w.data.group === 'usage') },
+];
+---
+
+<BaseLayout
+  title="网络线路与协议百科｜60个机场核心技术词条全解析 - 机场百科"
+  description="机场百科知识词条库（60词条）：系统讲解IPLC、IEPL、BGP、CN2、Shadowsocks、VLESS、Hysteria2、Mihomo、sing-box、流量倍率与TUN模式。"
+  breadcrumbs={[{ label: '网络线路百科' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>网络线路与技术百科（{allWiki.length} 个词条）</h1>
+    <p>每个词条均包含核心定义、技术原理、实际使用影响、常见误解澄清与关联知识内链。</p>
+
+    {groups.map((g) => (
+      <section id={g.id} class="wiki-group">
+        <h2>{g.title}（{g.items.length}）</h2>
+        <div class="wiki-chip-grid">
+          {g.items.map((w) => (
+            <a href={`/wiki/${w.id}/`} class="wiki-term-card">
+              <strong>{w.data.term}</strong>
+              <span>{w.data.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .wiki-group {
+    margin-top: 1.35rem;
+  }
+  .wiki-chip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .wiki-term-card {
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    background: var(--bg-porcelain);
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+  .wiki-term-card:hover {
+    border-color: var(--teal-600);
+    background: #ffffff;
+  }
+  .wiki-term-card strong {
+    color: var(--ink-primary);
+    font-size: 0.94rem;
+  }
+  .wiki-term-card span {
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  @media (max-width: 720px) {
+    .wiki-chip-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

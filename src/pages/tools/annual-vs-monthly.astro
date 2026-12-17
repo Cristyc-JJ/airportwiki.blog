@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="年付与月付成本计算器 - 机场百科"
+  description="对比机场连续月付12个月总支出与年付套餐支出，计算年付折扣率与等效回本月数。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '年付与月付成本计算器' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>年付与月付成本计算器</h1>
+    <p>输入同档位的月付价格与年付价格，直观评估长周期锁定的资金节省幅度与回本周期。</p>
+
+    <div class="calc-grid">
+      <label><span>月付单价（元/月）</span><input id="ym-m" type="number" min="1" step="0.5" value="18" /></label>
+      <label><span>年付总价（元/年）</span><input id="ym-y" type="number" min="1" step="0.5" value="172.8" /></label>
+    </div>
+
+    <div class="calc-result" id="ym-out"></div>
+  </section>
+</BaseLayout>
+
+<script>
+  const mEl = document.getElementById('ym-m') as HTMLInputElement;
+  const yEl = document.getElementById('ym-y') as HTMLInputElement;
+  const out = document.getElementById('ym-out')!;
+
+  function calc() {
+    const m = Math.max(0.1, parseFloat(mEl.value) || 0);
+    const y = Math.max(0.1, parseFloat(yEl.value) || 0);
+    const m12 = m * 12;
+    const saved = m12 - y;
+    const discount = (y / m12) * 10;
+    const breakeven = y / m;
+    out.innerHTML = `
+      <div><strong>连续月付 12 个月总支出：</strong>¥${m12.toFixed(2)}</div>
+      <div><strong>年付折合每月：</strong>¥${(y / 12).toFixed(2)} / 月（相当于 <strong>${discount.toFixed(1)} 折</strong>）</div>
+      <div><strong>年付节省金额：</strong><span style="color:var(--teal-600);font-weight:700;">¥${saved.toFixed(2)}</span> · 使用满 <strong>${breakeven.toFixed(1)} 个月</strong> 即回本</div>
+    `;
+  }
+  mEl.addEventListener('input', calc);
+  yEl.addEventListener('input', calc);
+  calc();
+</script>
+
+<style>
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .calc-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .calc-grid input {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--silver-300);
+    border-radius: var(--radius-sm);
+  }
+  .calc-result {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--silver-100);
+    border: 1px solid var(--silver-200);
+    display: grid;
+    gap: 0.4rem;
+  }
+  @media (max-width: 640px) {
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

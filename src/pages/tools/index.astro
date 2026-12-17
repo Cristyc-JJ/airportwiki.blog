@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tools = [
+  { href: '/tools/price-compare/', title: '1. 机场套餐价格比较器', desc: '按周期、预算上限与品牌快速筛选并排序已收录套餐。' },
+  { href: '/tools/cost-per-gb/', title: '2. 每 GB 流量成本计算器', desc: '输入套餐价格、标称流量与流量倍率，精确计算真实单 GB 成本。' },
+  { href: '/tools/annual-vs-monthly/', title: '3. 年付与月付成本计算器', desc: '对比连续月付 12 个月与年付/季付的价差、折扣率与回本月份。' },
+  { href: '/tools/traffic-estimator/', title: '4. 月度流量需求估算器', desc: '根据每日网页浏览、AI 查询、高清视频与云端同步时长估算所需月流量。' },
+  { href: '/tools/client-compatibility/', title: '5. 机场客户端兼容性查询器', desc: '按操作系统与协议需求查询 12 家机场兼容的客户端与配置入口。' },
+  { href: '/tools/line-compare/', title: '6. 网络线路知识对比器', desc: '横向对比 IPLC、IEPL、BGP 中转、CN2 GIA 与公网直连的技术特性。' },
+  { href: '/tools/airport-filter/', title: '7. 机场品牌条件筛选器', desc: '按线路类型、1x 倍率、设备限制与付费周期筛选 12 家收录品牌。' },
+  { href: '/tools/troubleshooter/', title: '8. 网络故障排查助手', desc: '根据具体报错症状交互式定位本地系统、DNS、规则或订阅问题。' },
+];
+---
+
+<BaseLayout
+  title="实用交互工具中心（8款机场选型与计算工具） - 机场百科"
+  description="机场百科提供8款真实可用的选型与计算工具：套餐价格比较器、每GB成本计算器、年付月付计算器、流量估算器、客户端兼容查询、线路对比器、品牌筛选器与故障排查助手。"
+  breadcrumbs={[{ label: '实用工具中心' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>实用交互工具中心（8 款）</h1>
+    <p>所有工具均基于真实算式与已核验品牌数据本地实时计算，绝不生成虚假测速或无依据排名。</p>
+    <div class="tools-grid">
+      {tools.map((t) => (
+        <a href={t.href} class="card tool-card">
+          <h2>{t.title}</h2>
+          <p>{t.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  .tool-card {
+    padding: 1.05rem 1.15rem;
+    color: inherit;
+  }
+  .tool-card h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+  }
+  .tool-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 720px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

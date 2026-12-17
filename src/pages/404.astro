@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404） - 机场百科"
+  description="您访问的页面不存在或已迁移，请通过机场百科全站检索或网站地图查找所需内容。"
+  noindex={true}
+>
+  <section class="card" style="padding: 2rem; text-align: center;">
+    <h1>404 · 未找到该百科页面</h1>
+    <p>该链接可能已变更或输入有误，您可以返回首页、查看网站地图或使用站内检索。</p>
+    <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/search/" class="btn btn-outline">全站搜索</a>
+      <a href="/sitemap/" class="btn btn-outline">网站地图</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allArticles = await getCollection('articles');
+const categories = [
+  { key: 'all', label: `全部 (${allArticles.length})` },
+  { key: 'pillar', label: '核心支柱 (12)' },
+  { key: 'annual-ranking', label: '年度及分类 (16)' },
+  { key: 'brand-review', label: '品牌评测 (12)' },
+  { key: 'comparison', label: '对比文章 (12)' },
+  { key: 'pricing', label: '套餐价格 (10)' },
+  { key: 'client-guide', label: '客户端教程 (16)' },
+  { key: 'network-tech', label: '技术百科 (24)' },
+  { key: 'troubleshooting', label: '故障排查 (12)' },
+  { key: 'risk-selection', label: '选购风险 (6)' },
+];
+---
+
+<BaseLayout
+  title="深度文章与使用教程总库（120篇） - 机场百科"
+  description="机场百科120篇原创文章总库，涵盖核心支柱指南、年度分类推荐、12家品牌评测、横向对比、套餐精算、客户端教程、网络技术与故障排查。"
+  breadcrumbs={[{ label: '使用教程与深度文章' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>深度文章与使用教程总库（{allArticles.length} 篇）</h1>
+    <p>按搜索意图与内容分类筛选阅读，每篇文章均配备独立目录、数据来源说明与关联百科内链。</p>
+
+    <div class="cat-tabs">
+      {categories.map((c, idx) => (
+        <button type="button" class:list={['cat-btn', { 'is-active': idx === 0 }]} data-art-cat={c.key}>
+          {c.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="article-list">
+      {allArticles.map((entry) => (
+        <li data-art-item={entry.data.category}>
+          <span class="badge badge-silver">{entry.data.categoryLabel}</span>
+          <a href={`/articles/${entry.id}/`}><strong>{entry.data.title}</strong></a>
+          <p>{entry.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-art-cat]');
+  const items = document.querySelectorAll<HTMLLIElement>('[data-art-item]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.artCat || 'all';
+      btns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      items.forEach((li) => {
+        li.style.display = cat === 'all' || li.dataset.artItem === cat ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.85rem 0 1.15rem;
+  }
+  .cat-btn {
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--silver-300);
+    background: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cat-btn.is-active {
+    background: var(--bg-header);
+    color: #ffffff;
+    border-color: var(--bg-header);
+  }
+  .article-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .article-list li {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--silver-200);
+  }
+  .article-list li a {
+    margin-left: 0.45rem;
+    font-size: 1rem;
+  }
+  .article-list li p {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+</style>

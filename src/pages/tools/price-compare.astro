@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLANS } from '../../data/plans/plans';
+---
+
+<BaseLayout
+  title="机场套餐价格比较器 - 机场百科"
+  description="按付费周期、最高预算与排序方式实时比较 12 家机场品牌的套餐标价、折后参考价与单 GB 成本。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '机场套餐价格比较器' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场套餐价格比较器</h1>
+    <div class="tool-form">
+      <label>
+        <span>付费周期</span>
+        <select id="pc-cycle">
+          <option value="all">全部周期</option>
+          <option value="monthly">月付</option>
+          <option value="quarterly">季付</option>
+          <option value="semiannual">半年付</option>
+          <option value="yearly">年付</option>
+          <option value="onetime">一次性付费</option>
+        </select>
+      </label>
+      <label>
+        <span>最高预算（元）：<strong id="pc-max-val">300</strong></span>
+        <input id="pc-max" type="range" min="15" max="600" step="5" value="300" />
+      </label>
+      <label>
+        <span>排序方式</span>
+        <select id="pc-sort">
+          <option value="price-asc">价格从低到高</option>
+          <option value="gb-desc">流量从高到低</option>
+          <option value="pergb-asc">单 GB 成本从低到高</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐</th><th>周期</th><th>价格</th><th>流量</th><th>单 GB 成本</th></tr>
+        </thead>
+        <tbody id="pc-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ plansData: PLANS }}>
+  const cycleEl = document.getElementById('pc-cycle');
+  const maxEl = document.getElementById('pc-max');
+  const maxValEl = document.getElementById('pc-max-val');
+  const sortEl = document.getElementById('pc-sort');
+  const tbody = document.getElementById('pc-tbody');
+
+  function render() {
+    const cycle = cycleEl.value;
+    const maxPrice = Number(maxEl.value);
+    maxValEl.textContent = String(maxPrice);
+
+    let list = plansData.filter((p) => {
+      const effectivePrice = p.discountedPriceCny ?? p.priceCny;
+      return (cycle === 'all' || p.cycle === cycle) && effectivePrice <= maxPrice;
+    });
+
+    list.sort((a, b) => {
+      const pa = a.discountedPriceCny ?? a.priceCny;
+      const pb = b.discountedPriceCny ?? b.priceCny;
+      if (sortEl.value === 'price-asc') return pa - pb;
+      if (sortEl.value === 'gb-desc') return (b.trafficGb || 0) - (a.trafficGb || 0);
+      const pga = a.trafficGb ? pa / a.trafficGb : 9999;
+      const pgb = b.trafficGb ? pb / b.trafficGb : 9999;
+      return pga - pgb;
+    });
+
+    tbody.innerHTML = list
+      .map((p) => {
+        const eff = p.discountedPriceCny ?? p.priceCny;
+        const perGb = p.trafficGb ? `¥${(eff / p.trafficGb).toFixed(2)}/GB` : '待核验';
+        return `<tr>
+          <td><a href="/airports/${p.airportSlug}/"><strong>${p.airportName}</strong></a></td>
+          <td>${p.planName}</td>
+          <td>${p.cycleLabel}</td>
+          <td>¥${eff}${p.discountedPriceCny ? ` (原¥${p.priceCny})` : ''}</td>
+          <td>${p.trafficLabel}</td>
+          <td>${perGb}</td>
+        </tr>`;
+      })
+      .join('');
+  }
+
+  cycleEl?.addEventListener('change', render);
+  maxEl?.addEventListener('input', render);
+  sortEl?.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .tool-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .tool-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .tool-form select {
+    padding: 0.5rem;
+    border: 1px solid var(--silver-300);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+  }
+  @media (max-width: 720px) {
+    .tool-form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

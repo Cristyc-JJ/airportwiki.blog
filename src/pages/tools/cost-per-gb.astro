@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="每GB流量成本计算器 - 机场百科"
+  description="输入机场套餐价格、标称流量与节点倍率，计算真实有效流量与实际每GB流量单价。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '每 GB 流量成本计算器' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>每 GB 流量成本计算器</h1>
+    <p>流量倍率会直接影响实际可用额度。输入套餐标价、名义流量与常用节点倍率，即可得出真实每 GB 成本。</p>
+
+    <div class="calc-grid">
+      <label><span>套餐实付金额（元）</span><input id="gb-price" type="number" min="1" step="0.1" value="22" /></label>
+      <label><span>套餐标称流量（GB）</span><input id="gb-total" type="number" min="1" step="1" value="120" /></label>
+      <label><span>常用节点倍率（如 1、1.5、2）</span><input id="gb-mult" type="number" min="0.1" step="0.1" value="1" /></label>
+    </div>
+
+    <div class="calc-result" id="gb-output"></div>
+  </section>
+</BaseLayout>
+
+<script>
+  const pEl = document.getElementById('gb-price') as HTMLInputElement;
+  const tEl = document.getElementById('gb-total') as HTMLInputElement;
+  const mEl = document.getElementById('gb-mult') as HTMLInputElement;
+  const outEl = document.getElementById('gb-output')!;
+
+  function calc() {
+    const p = Math.max(0.01, parseFloat(pEl.value) || 0);
+    const t = Math.max(1, parseFloat(tEl.value) || 1);
+    const m = Math.max(0.1, parseFloat(mEl.value) || 1);
+    const effectiveGb = t / m;
+    const perGb = p / effectiveGb;
+    outEl.innerHTML = `
+      <div><strong>实际有效可用流量：</strong>${effectiveGb.toFixed(1)} GB</div>
+      <div><strong>真实每 GB 成本：</strong><span style="color:var(--teal-600);font-size:1.25rem;font-weight:700;">¥${perGb.toFixed(3)} / GB</span></div>
+      <div style="font-size:0.84rem;color:var(--ink-muted);">对比 1x 倍率标称单价：¥${(p / t).toFixed(3)} / GB</div>
+    `;
+  }
+
+  [pEl, tEl, mEl].forEach((el) => el.addEventListener('input', calc));
+  calc();
+</script>
+
+<style>
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .calc-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .calc-grid input {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--silver-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+  }
+  .calc-result {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--teal-100);
+    border: 1px solid var(--teal-border);
+    display: grid;
+    gap: 0.35rem;
+  }
+  @media (max-width: 720px) {
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

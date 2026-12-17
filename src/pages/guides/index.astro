@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = await getCollection('guides');
+---
+
+<BaseLayout
+  title="机场客户端百科与使用教程｜Clash、Shadowrocket、sing-box全平台指南 - 机场百科"
+  description="机场百科客户端指南：覆盖Clash Verge Rev、Mihomo、Shadowrocket、sing-box、v2rayN、Hiddify、Stash、Loon与Surge全平台配置教程。"
+  breadcrumbs={[{ label: '客户端百科与教程' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>客户端百科与使用教程</h1>
+    <p>选择你正在使用的设备平台客户端，查看订阅导入步骤、支持协议列表与规则模式设置要点。</p>
+
+    <div class="guides-grid">
+      {guides.map((g) => (
+        <a href={`/guides/${g.id}/`} class="card guide-card">
+          <span class="badge badge-teal">{g.data.platform}</span>
+          <h2>{g.data.title}</h2>
+          <p>{g.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  .guide-card {
+    padding: 1.05rem 1.15rem;
+    color: inherit;
+  }
+  .guide-card h2 {
+    margin: 0.45rem 0 0.35rem;
+    font-size: 1.05rem;
+  }
+  .guide-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 720px) {
+    .guides-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

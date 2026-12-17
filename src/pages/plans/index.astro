@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLANS } from '../../data/plans/plans';
+import { AIRPORTS } from '../../data/airports/airports';
+
+const regMap = new Map(AIRPORTS.map((a) => [a.slug, a.registerUrl]));
+---
+
+<BaseLayout
+  title="机场套餐数据库｜月付、年付与一次性不限时套餐全库对比 - 机场百科"
+  description="机场百科统一套餐数据库，按月付、季付、半年付、年付及一次性付费分类整理 12 家机场套餐价格、流量额度与单 GB 参考成本。"
+  breadcrumbs={[{ label: '套餐数据库' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场套餐数据库</h1>
+    <p>
+      本页汇集 12 家机场品牌的已录入套餐记录，统一按照<strong>月付、季付、半年付、年付、一次性付费</strong>分类。存在多来源价格差异的档位均保留原始来源说明。
+    </p>
+
+    <div class="plan-filter-bar">
+      <button type="button" class="filter-btn is-active" data-plan-cycle="all">全部 ({PLANS.length})</button>
+      <button type="button" class="filter-btn" data-plan-cycle="monthly">月付</button>
+      <button type="button" class="filter-btn" data-plan-cycle="quarterly">季付</button>
+      <button type="button" class="filter-btn" data-plan-cycle="semiannual">半年付</button>
+      <button type="button" class="filter-btn" data-plan-cycle="yearly">年付</button>
+      <button type="button" class="filter-btn" data-plan-cycle="onetime">一次性付费</button>
+    </div>
+
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>标价</th>
+            <th>流量额度</th>
+            <th>单 GB 参考</th>
+            <th>倍率</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PLANS.map((p) => {
+            const perGb = p.trafficGb ? `¥${(p.priceCny / p.trafficGb).toFixed(2)}` : '待核验';
+            return (
+              <tr data-plan-row={p.cycle}>
+                <td><a href={`/airports/${p.airportSlug}/`}><strong>{p.airportName}</strong></a></td>
+                <td>{p.planName}</td>
+                <td><span class="badge badge-silver">{p.cycleLabel}</span></td>
+                <td>
+                  <strong>¥{p.priceCny}</strong>
+                  {p.discountedPriceCny && <div style="font-size:0.75rem;color:var(--teal-600);">折后 ¥{p.discountedPriceCny}</div>}
+                </td>
+                <td>{p.trafficLabel}</td>
+                <td>{perGb}</td>
+                <td>{p.multiplier}</td>
+                <td>
+                  <a href={regMap.get(p.airportSlug)} target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-plan-cycle]');
+  const rows = document.querySelectorAll<HTMLTableRowElement>('[data-plan-row]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const c = btn.dataset.planCycle || 'all';
+      btns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      rows.forEach((r) => {
+        r.style.display = c === 'all' || r.dataset.planRow === c ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .plan-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.85rem 0 1rem;
+  }
+
+  .filter-btn {
+    padding: 0.35rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--silver-300);
+    background: #ffffff;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-btn.is-active {
+    background: var(--bg-header);
+    color: #ffffff;
+    border-color: var(--bg-header);
+  }
+</style>

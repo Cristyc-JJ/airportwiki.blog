@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { AIRPORTS } from '../../data/airports/airports';
+---
+
+<BaseLayout
+  title="机场品牌条件筛选器 - 机场百科"
+  description="按专线类型（IPLC/IEPL/BGP）、1x倍率标注及客户端兼容条件筛选 12 家收录机场品牌。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '机场品牌条件筛选器' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场品牌条件筛选器</h1>
+    <div class="filter-controls">
+      <label>
+        <span>专线关键词</span>
+        <select id="af-line">
+          <option value="all">全部线路</option>
+          <option value="IPLC">包含 IPLC</option>
+          <option value="IEPL">包含 IEPL</option>
+          <option value="BGP">包含 BGP</option>
+        </select>
+      </label>
+      <label>
+        <span>倍率要求</span>
+        <select id="af-mult">
+          <option value="all">不限</option>
+          <option value="1x">明确标注 1x 倍率</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>品牌</th><th>线路类型</th><th>倍率规则</th><th>档案</th><th>官网</th></tr>
+        </thead>
+        <tbody id="af-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ airportsData: AIRPORTS }}>
+  const lineEl = document.getElementById('af-line');
+  const multEl = document.getElementById('af-mult');
+  const tbody = document.getElementById('af-tbody');
+
+  function render() {
+    const l = lineEl.value;
+    const m = multEl.value;
+    const list = airportsData.filter((a) => {
+      const okLine = l === 'all' || a.lineType.includes(l);
+      const okMult = m === 'all' || a.multiplierRule.includes('1x');
+      return okLine && okMult;
+    });
+    tbody.innerHTML = list
+      .map(
+        (a) => `<tr>
+          <td><strong>${a.name}</strong>${a.isFeatured ? ' <span class="badge badge-amber">主推</span>' : ''}</td>
+          <td>${a.lineType}</td>
+          <td>${a.multiplierRule}</td>
+          <td><a href="/airports/${a.slug}/">档案 →</a></td>
+          <td><a href="${a.registerUrl}" target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a></td>
+        </tr>`
+      )
+      .join('');
+  }
+  lineEl?.addEventListener('change', render);
+  multEl?.addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .filter-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .filter-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .filter-controls select {
+    padding: 0.5rem;
+    border: 1px solid var(--silver-300);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+  }
+  @media (max-width: 640px) {
+    .filter-controls {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLANS } from '../../data/plans/plans';
+
+const quantifiedPlans = PLANS.filter((p) => p.trafficGb && p.trafficGb > 0)
+  .map((p) => ({
+    ...p,
+    perGb: p.priceCny / (p.trafficGb as number),
+  }))
+  .sort((a, b) => a.perGb - b.perGb);
+---
+
+<BaseLayout
+  title="性价比机场推荐｜综合单GB成本与线路规格选型指南 - 机场百科"
+  description="高性价比机场推荐专题：按统一单GB价格计算口径，横向对比各品牌已披露具体GB配额的月付与年付套餐。"
+  breadcrumbs={[{ label: '分类推荐榜', href: '/rankings/' }, { label: '性价比机场专题' }]}
+>
+  <article class="card" style="padding: 1.4rem;">
+    <h1>高性价比机场专题（按单 GB 成本排序）</h1>
+    <p>
+      本页仅对公开资料中明确标注了具体 GB 流量额度的套餐进行单 GB 成本计算（<code>标价 ÷ 流量GB</code>），未披露具体 GB 配额的套餐标注为待核验，不参与估算。
+    </p>
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐</th><th>周期</th><th>标价</th><th>流量</th><th>单 GB 成本</th></tr>
+        </thead>
+        <tbody>
+          {quantifiedPlans.map((p) => (
+            <tr>
+              <td><a href={`/airports/${p.airportSlug}/`}><strong>{p.airportName}</strong></a></td>
+              <td>{p.planName}</td>
+              <td>{p.cycleLabel}</td>
+              <td>¥{p.priceCny}</td>
+              <td>{p.trafficLabel}</td>
+              <td><strong>¥{p.perGb.toFixed(2)}/GB</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</BaseLayout>

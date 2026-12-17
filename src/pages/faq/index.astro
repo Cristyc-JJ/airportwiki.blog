@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FAQS, FAQ_CATEGORIES } from '../../data/faqs/faqs';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.slice(0, 30).map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="机场常见问题 FAQ｜300条去重高价值问答总库 - 机场百科"
+  description="机场百科300条去重常见问题FAQ总库，涵盖选型购买、IPLC/IEPL线路与协议、客户端配置、套餐计费、故障排查及账号安全。"
+  breadcrumbs={[{ label: '常见问题 FAQ' }]}
+  schemas={[faqSchema]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>机场常见问题 FAQ 总库（{FAQS.length} 条）</h1>
+    <p>按主题筛选或使用关键字快速过滤高频问题。所有问答均与页面可见内容保持一致。</p>
+
+    <div class="faq-controls">
+      <input type="search" id="faq-search" placeholder="输入关键词过滤问题（如：IPLC、倍率、订阅失败）..." />
+      <div class="faq-cat-tabs">
+        <button type="button" class="fcat-btn is-active" data-fcat="all">全部 ({FAQS.length})</button>
+        {FAQ_CATEGORIES.map((c) => (
+          <button type="button" class="fcat-btn" data-fcat={c}>{c}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="faq-grid" id="faq-container">
+      {FAQS.map((item) => (
+        <details class="faq-row" data-faq-cat={item.category}>
+          <summary>
+            <span class="badge badge-silver">{item.category}</span>
+            <span>{item.question}</span>
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchEl = document.getElementById('faq-search') as HTMLInputElement | null;
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-fcat]');
+  const rows = document.querySelectorAll<HTMLDetailsElement>('[data-faq-cat]');
+  let activeCat = 'all';
+
+  function filterFaqs() {
+    const q = (searchEl?.value || '').trim().toLowerCase();
+    rows.forEach((r) => {
+      const catMatch = activeCat === 'all' || r.dataset.faqCat === activeCat;
+      const textMatch = !q || (r.textContent || '').toLowerCase().includes(q);
+      r.style.display = catMatch && textMatch ? '' : 'none';
+    });
+  }
+
+  btns.forEach((b) => {
+    b.addEventListener('click', () => {
+      activeCat = b.dataset.fcat || 'all';
+      btns.forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      filterFaqs();
+    });
+  });
+
+  searchEl?.addEventListener('input', filterFaqs);
+</script>
+
+<style>
+  .faq-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 0.9rem 0 1.15rem;
+  }
+  #faq-search {
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--silver-300);
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+  }
+  .faq-cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .fcat-btn {
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--silver-300);
+    background: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fcat-btn.is-active {
+    background: var(--bg-header);
+    color: #ffffff;
+    border-color: var(--bg-header);
+  }
+  .faq-grid {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .faq-row {
+    border: 1px solid var(--silver-200);
+    border-radius: var(--radius-md);
+    padding: 0.72rem 0.95rem;
+    background: var(--bg-porcelain);
+  }
+  .faq-row summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+  .faq-row p {
+    margin: 0.55rem 0 0;
+    font-size: 0.88rem;
+  }
+</style>

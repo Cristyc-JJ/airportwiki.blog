@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const lines = [
+  { name: 'IPLC 国际私用出租线路', routing: '点对点内网物理专线', gfw: '不经过常规公网出口', stability: '高（抗公网晚高峰拥堵）', cost: '较高', wiki: '/wiki/iplc/' },
+  { name: 'IEPL 国际以太网专线', routing: '二层以太网跨境专线', gfw: '不经过常规公网出口', stability: '高（组网弹性更佳）', cost: '较高', wiki: '/wiki/iepl/' },
+  { name: 'BGP 多线中转', routing: '国内三网 BGP 机房转发', gfw: '部分段经过或视对接架构而定', stability: '中高（入口适配三网）', cost: '中等', wiki: '/wiki/bgp/' },
+  { name: 'CN2 GIA 优化直连', routing: '电信高优先级直连骨干网', gfw: '公网跨境传输', stability: '中（对电信较友好）', cost: '中高', wiki: '/wiki/cn2/' },
+  { name: '普通公网直连', routing: '本地宽带直连境外落地', gfw: '公网跨境传输', stability: '低–中（晚高峰易丢包）', cost: '低', wiki: '/wiki/direct-line/' },
+];
+---
+
+<BaseLayout
+  title="网络线路知识对比器 - 机场百科"
+  description="横向对比 IPLC、IEPL、BGP 多线中转、CN2 GIA 与普通公网直连的技术路由、抗拥塞能力与成本特征。"
+  breadcrumbs={[{ label: '实用工具', href: '/tools/' }, { label: '网络线路知识对比器' }]}
+>
+  <section class="card" style="padding: 1.35rem;">
+    <h1>网络线路知识对比器</h1>
+    <p>勾选需要对比的线路类型，同屏查看其底层传输路径与适用边界。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin:0.85rem 0 1rem;">
+      {lines.map((l, i) => (
+        <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.86rem;font-weight:600;cursor:pointer;">
+          <input type="checkbox" checked data-line-chk={i} />
+          <span>{l.name}</span>
+        </label>
+      ))}
+    </div>
+    <div class="table-scroll">
+      <table class="wiki-table">
+        <thead>
+          <tr><th>线路类型</th><th>传输路径</th><th>公网出口关系</th><th>抗拥塞稳定性</th><th>成本特征</th><th>词条</th></tr>
+        </thead>
+        <tbody>
+          {lines.map((l, i) => (
+            <tr data-line-row={i}>
+              <td><strong>{l.name}</strong></td>
+              <td>{l.routing}</td>
+              <td>{l.gfw}</td>
+              <td>{l.stability}</td>
+              <td>{l.cost}</td>
+              <td><a href={l.wiki}>详解 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const chks = document.querySelectorAll<HTMLInputElement>('[data-line-chk]');
+  chks.forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const idx = chk.dataset.lineChk;
+      const row = document.querySelector<HTMLTableRowElement>(`[data-line-row="${idx}"]`);
+      if (row) row.style.display = chk.checked ? '' : 'none';
+    });
+  });
+</script>

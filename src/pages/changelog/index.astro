@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="全站更新记录与维护日志 - 机场百科"
+  description="机场百科（airportwiki.blog）全站更新记录、12家品牌核验日志与Bing/IndexNow索引维护说明。"
+  breadcrumbs={[{ label: '更新记录' }]}
+>
+  <article class="card" style="padding: 1.45rem;">
+    <h1>全站更新记录（Changelog）</h1>
+    <ul>
+      <li><strong>2026-12-17：</strong>完成 airportwiki.blog 旗舰版百科建设，上线 12 家品牌完整档案（标注多源差异与待核验字段）、60 篇网络技术词条、120 篇原创文章、300 条去重 FAQ 及 8 款实用交互工具。</li>
+      <li><strong>2026-12-17：</strong>完成全站 SEO/GEO/AEO 结构化数据部署、Pagefind 静态全文检索、XML/HTML Sitemap、RSS 订阅及 IndexNow 增量提交脚本配置。</li>
+    </ul>
+    <h2>抓取与索引问题排查说明</h2>
+    <p>
+      本站重要正文全部以静态 HTML 输出，无需执行复杂客户端脚本即可被 Bingbot 与主流搜索引擎直接抓取。所有非索引辅助页（如站内搜索结果页与 404 页）均已设置 <code>noindex</code> 并排除出 Sitemap。
+    </p>
+  </article>
+</BaseLayout>

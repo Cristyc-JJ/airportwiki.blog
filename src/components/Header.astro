@@ -1,0 +1,185 @@
+---
+import { TOP_NAV } from '../data/navigation';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        aria-label="打开百科导航菜单"
+        aria-expanded="false"
+        aria-controls="wiki-left-drawer"
+        data-drawer-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a href="/" class="brand-logo" aria-label="机场百科首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="5" r="2.5" />
+            <circle cx="5" cy="18" r="2.5" />
+            <circle cx="19" cy="18" r="2.5" />
+            <path d="M10.5 7.2L6.3 15.6M13.5 7.2L17.7 15.6M7.5 18h9" />
+          </svg>
+        </span>
+        <span class="brand-name">机场百科</span>
+      </a>
+    </div>
+
+    <nav class="header-nav" aria-label="主导航">
+      {TOP_NAV.map((item) => (
+        <a
+          href={item.href}
+          class:list={['header-nav-link', { 'is-active': currentPath === item.href }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a href="/search/" class="header-search-btn" aria-label="全站搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <span class="search-btn-label">搜索</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 70;
+    height: var(--header-height);
+    background: var(--bg-header);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--ink-inverse);
+    box-shadow: 0 2px 12px rgba(11, 31, 58, 0.16);
+  }
+
+  .header-inner {
+    max-width: var(--max-shell-w);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-logo:hover {
+    color: var(--teal-500);
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(18, 184, 166, 0.16);
+    color: var(--teal-500);
+    border: 1px solid rgba(18, 184, 166, 0.35);
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+  }
+
+  .header-nav-link {
+    color: rgba(248, 250, 252, 0.84);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.38rem 0.7rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  .header-nav-link:hover,
+  .header-nav-link.is-active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .header-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .header-search-btn:hover {
+    background: rgba(18, 184, 166, 0.22);
+    border-color: var(--teal-500);
+    color: #ffffff;
+  }
+
+  @media (max-width: 960px) {
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+    .header-nav {
+      display: none;
+    }
+    .header-inner {
+      padding: 0 0.85rem;
+    }
+  }
+</style>
