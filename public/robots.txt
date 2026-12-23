@@ -1,12 +1,14 @@
 User-agent: *
 Allow: /
 Disallow: /search/
+Disallow: /go/
 Disallow: /404
 Disallow: /404.html
 
 User-agent: bingbot
 Allow: /
 Disallow: /search/
+Disallow: /go/
 Disallow: /404
 
 User-agent: GPTBot

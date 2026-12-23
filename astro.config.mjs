@@ -26,7 +26,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => {
-        if (page.includes('/404') || page.includes('/search/')) return false;
+        if (page.includes('/404') || page.includes('/search/') || page.includes('/go/')) return false;
         const pathname = new URL(page).pathname;
         if (unpublishedArticlePaths.has(pathname)) return false;
         return true;

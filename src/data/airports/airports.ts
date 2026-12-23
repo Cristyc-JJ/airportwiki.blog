@@ -3,6 +3,7 @@ export interface AirportBrand {
   name: string;
   isFeatured: boolean;
   registerUrl: string;
+  registerUrls?: string[];
   logoPath: string;
   logoAlt: string;
   logoStatus: '官方品牌Logo';
@@ -33,7 +34,12 @@ export const AIRPORTS: AirportBrand[] = [
     slug: 'bianyuan-jiedian',
     name: '边缘节点',
     isFeatured: true,
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: '/go/edgenova/',
+    registerUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     logoPath: '/logos/bianyuan-jiedian.webp',
     logoAlt: '边缘节点官方品牌 Logo - 机场百科',
     logoStatus: '官方品牌Logo',
